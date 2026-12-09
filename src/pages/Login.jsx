@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FEATURES } from '../constants/site';
 import { cognitoLogin, saveAuthTokens } from '../services/cognitoAuth';
 
 const Login = ({ isDarkMode, setIsDarkMode }) => {
@@ -145,6 +146,7 @@ const Login = ({ isDarkMode, setIsDarkMode }) => {
               {loading ? '로그인 중...' : '로그인'}
             </button>
           </form>
+          {FEATURES.showAuthEntry && (
           <button
             type="button"
             onClick={() => navigate('/register')}
@@ -156,6 +158,7 @@ const Login = ({ isDarkMode, setIsDarkMode }) => {
           >
             📝 이메일 회원가입
           </button>
+          )}
           <div
             className={`mt-6 rounded-2xl p-4 text-xs leading-relaxed ${
               isDarkMode

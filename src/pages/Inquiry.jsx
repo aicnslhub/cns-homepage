@@ -1,73 +1,137 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SITE } from '../constants/site';
+import { Card, Eyebrow, Lead } from '../components/ui';
 
+const TYPES = ['기관 도입 문의', '실증(PoC) 협력', '공동 연구·기술 제휴', '정부·지자체 과제 협력', '기타'];
+
+const EMPTY = { org: '', name: '', phone: '', email: '', type: TYPES[0], message: '', agree: false };
+
+// 현재는 서버 전송 기능이 없으므로, 작성한 내용을 담아 사용자의 메일 앱을 엽니다.
+// 추후 문의 접수 API가 준비되면 handleSubmit 안의 전송 부분만 교체하면 됩니다.
 const Inquiry = ({ isDarkMode }) => {
-  const [formData, setFormData] = useState({ name: '', org: '', contact: '', email: '', type: '도입 문의', message: '' });
+  const [form, setForm] = useState(EMPTY);
+  const [sent, setSent] = useState(false);
 
-  const handleInputChange = (e) => { 
-    setFormData({ ...formData, [e.target.name]: e.target.value }); 
+  const onChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((f) => ({ ...f, [name]: type === 'checkbox' ? checked : value }));
   };
-  
-  const handleSubmit = (e) => { 
-    e.preventDefault(); 
-    alert(`도입 및 협력 신청 문의가 보안 가이드라인에 따라 안전하게 접수되었습니다.`); 
+
+  const mailtoHref = () => {
+    const subject = `[홈페이지 문의] ${form.type} - ${form.org}`;
+    const body = [
+      `기관명: ${form.org}`,
+      `담당자: ${form.name}`,
+      `연락처: ${form.phone}`,
+      `이메일: ${form.email}`,
+      `문의 유형: ${form.type}`,
+      '',
+      form.message,
+    ].join('\n');
+    return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    window.location.href = mailtoHref();
+    setSent(true);
+  };
+
+  const field = `w-full border rounded-xl px-4 py-3 text-base outline-none transition focus:ring-2 focus:ring-blue-500/40 ${
+    isDarkMode ? 'bg-gray-950 border-gray-700 text-gray-100 focus:border-blue-500' : 'bg-white border-gray-300 text-gray-900 focus:border-blue-500'
+  }`;
+  const label = `block text-sm font-bold mb-1.5 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`;
+  const muted = isDarkMode ? 'text-gray-400' : 'text-gray-600';
 
   return (
-    <div className="tab-page max-w-xl mx-auto space-y-8 pb-32">
-      <div className="text-center space-y-2 reveal-1">
-        <h3 className={`text-xl md:text-3xl font-black ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>지자체 관내 도입 신청 및 실증 제휴 제안</h3>
-        <p className={`text-xs leading-relaxed max-w-md mx-auto ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-          기관 인프라 환경에 최적화된 하이브리드 데이터 파이프라인 설계 및 디지털 스마트 안심 복지망 PoC 연동 서류 사양을 공유해 주시면 기술 영업 담당 부서에서 확인 후 조속히 회신해 드립니다.
-        </p>
-      </div>
+    <div className="tab-page max-w-2xl mx-auto space-y-10">
+      <section aria-labelledby="inquiry-title" className="text-center space-y-4 reveal-1">
+        <Eyebrow>Contact</Eyebrow>
+        <h1 id="inquiry-title" className={`text-3xl md:text-4xl font-black tracking-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+          도입·협력 문의
+        </h1>
+        <Lead isDarkMode={isDarkMode}>
+          기관 도입, 실증(PoC), 공동 연구, 기술 제휴 등 무엇이든 편하게 남겨 주세요. 담당자가 확인 후 회신드립니다.
+        </Lead>
+      </section>
 
-      <form onSubmit={handleSubmit} className={`border p-6 md:p-8 rounded-2xl space-y-4 shadow-xl reveal-2 ${isDarkMode ? 'bg-gray-900/30 border-gray-800' : 'bg-white border-gray-200'}`}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <label className={`text-[10px] md:text-[11px] font-bold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>기관 및 고객사 공식 명칭</label>
-            <input type="text" name="org" required value={formData.org} onChange={handleInputChange} className={`w-full border rounded-xl px-4 py-3 text-xs outline-none transition ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-100 focus:border-blue-500' : 'bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500'}`} placeholder="예: OO시 정신건강복지센터" />
+      <Card isDarkMode={isDarkMode} as="form" onSubmit={handleSubmit} className="p-6 md:p-8 space-y-5 shadow-lg reveal-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="org" className={label}>기관·회사명 <span className="text-red-500" aria-hidden="true">*</span></label>
+            <input id="org" name="org" required autoComplete="organization" value={form.org} onChange={onChange} className={field} placeholder="예: OO시 정신건강복지센터" />
           </div>
-          <div className="space-y-1">
-            <label className={`text-[10px] md:text-[11px] font-bold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>책임 실무 담당자 성함</label>
-            <input type="text" name="name" required value={formData.name} onChange={handleInputChange} className={`w-full border rounded-xl px-4 py-3 text-xs outline-none transition ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-100 focus:border-blue-500' : 'bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500'}`} placeholder="담당 팀장 성함" />
+          <div>
+            <label htmlFor="name" className={label}>담당자 성함 <span className="text-red-500" aria-hidden="true">*</span></label>
+            <input id="name" name="name" required autoComplete="name" value={form.name} onChange={onChange} className={field} />
+          </div>
+          <div>
+            <label htmlFor="phone" className={label}>연락처</label>
+            <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={onChange} className={field} placeholder="010-0000-0000" />
+          </div>
+          <div>
+            <label htmlFor="email" className={label}>이메일 <span className="text-red-500" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} className={field} placeholder="name@agency.go.kr" />
           </div>
         </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <label className={`text-[10px] md:text-[11px] font-bold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>회신 직통 연락처</label>
-            <input type="text" name="contact" required value={formData.contact} onChange={handleInputChange} className={`w-full border rounded-xl px-4 py-3 text-xs outline-none transition ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-100 focus:border-blue-500' : 'bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500'}`} placeholder="010-0000-0000" />
-          </div>
-          <div className="space-y-1">
-            <label className={`text-[10px] md:text-[11px] font-bold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>회신 주소용 기관 이메일</label>
-            <input type="email" name="email" required value={formData.email} onChange={handleInputChange} className={`w-full border rounded-xl px-4 py-3 text-xs outline-none transition ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-100 focus:border-blue-500' : 'bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500'}`} placeholder="name@agency.go.kr" />
-          </div>
-        </div>
 
-        <div className="space-y-1">
-          <label className={`text-[10px] md:text-[11px] font-bold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>희망 프로젝트 연동 유형 구분</label>
-          <select name="type" value={formData.type} onChange={handleInputChange} className={`w-full border rounded-xl px-4 py-3 text-xs outline-none transition ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-300 focus:border-blue-500' : 'bg-gray-50 border-gray-300 text-gray-800 focus:border-blue-500'}`}>
-            <option value="도입 문의">관내 센터 시스템 데이터 라인업 도입 및 보급 문의</option>
-            <option value="기술 제휴">현장 임베디드 단말 하드웨어 장비 연동 하이브리드 PoC 연동 신청</option>
-            <option value="기타">정부 과제 기획 협력 및 지자체 변경 과제 지원 사업 제휴 제안</option>
+        <div>
+          <label htmlFor="type" className={label}>문의 유형</label>
+          <select id="type" name="type" value={form.type} onChange={onChange} className={field}>
+            {TYPES.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
           </select>
         </div>
 
-        <div className="space-y-1">
-          <label className={`text-[10px] md:text-[11px] font-bold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>상세 협업 요청 환경 조건 및 제안 내용</label>
-          <textarea name="message" rows="5" required value={formData.message} onChange={handleInputChange} className={`w-full border rounded-xl px-4 py-3 text-xs outline-none transition resize-none leading-relaxed ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-100 focus:border-blue-500' : 'bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500'}`} placeholder="희망하시는 도입 대상 취약계층의 대략적인 규모, 결합 연동 장비 스펙 환경 조건(NVIDIA Jetson 모듈 탑재 여부 등)을 간략히 기술해 주세요."></textarea>
+        <div>
+          <label htmlFor="message" className={label}>문의 내용 <span className="text-red-500" aria-hidden="true">*</span></label>
+          <textarea
+            id="message"
+            name="message"
+            rows={6}
+            required
+            value={form.message}
+            onChange={onChange}
+            className={`${field} resize-y leading-relaxed`}
+            placeholder="도입 대상, 예상 규모, 희망 일정 등을 간단히 적어 주세요."
+          />
         </div>
 
-        <div className={`p-4 rounded-xl border shadow-inner ${isDarkMode ? 'bg-gray-950 border-gray-900' : 'bg-gray-100 border-gray-200'}`}>
-          <div className="text-[10px] text-gray-500 leading-relaxed">
-            🔒 본 문의창을 거쳐 전달되는 비즈니스 자산 정보 및 요구 명세 데이터 세트는 AWS KMS(키 관리 서비스) 가이드라인에 입각하여 암호 가공 격리 전송 적재되며, 제휴PoC 검증 타당성 목적용으로만 안전 관리 처리됩니다.
-          </div>
+        <div className={`rounded-xl border p-4 space-y-3 text-sm ${isDarkMode ? 'border-gray-800 bg-gray-950/60' : 'border-gray-200 bg-gray-50'}`}>
+          <p className={`font-bold ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>개인정보 수집·이용 안내</p>
+          <ul className={`space-y-1 leading-relaxed ${muted}`}>
+            <li>수집 항목: 기관·회사명, 담당자 성함, 연락처, 이메일, 문의 내용</li>
+            <li>이용 목적: 문의 확인 및 회신</li>
+            <li>보유 기간: 문의 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</li>
+            <li>동의를 거부할 수 있으나, 거부 시 문의 접수가 어렵습니다.</li>
+          </ul>
+          <label className="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" name="agree" required checked={form.agree} onChange={onChange} className="mt-0.5 h-5 w-5 accent-blue-600" />
+            <span className={isDarkMode ? 'text-gray-200' : 'text-gray-800'}>
+              개인정보 수집·이용에 동의합니다. (필수){' '}
+              <Link to="/privacy" className="text-blue-600 underline">
+                개인정보처리방침
+              </Link>
+            </span>
+          </label>
         </div>
 
-        <button type="submit" className="w-full py-4 bg-blue-600 hover:bg-blue-500 rounded-xl text-xs md:text-sm font-bold text-white shadow-md tracking-wider">
-          보안 규격 가이드라인 동의 및 공식 제안 신청서 송신
+        <button type="submit" className="w-full min-h-12 py-4 bg-blue-600 hover:bg-blue-500 rounded-xl text-base font-bold text-white shadow-md">
+          메일로 문의 보내기
         </button>
-      </form>
+
+        <p className={`text-sm text-center leading-relaxed ${muted}`} role="status" aria-live="polite">
+          {sent
+            ? '메일 앱이 열렸습니다. 내용을 확인하신 뒤 보내기를 눌러 주세요. 메일 앱이 열리지 않으면 아래 주소로 직접 보내 주세요.'
+            : '버튼을 누르면 작성한 내용이 담긴 메일 앱이 열립니다.'}
+          <br />
+          <a href={`mailto:${SITE.contactEmail}`} className="font-bold text-blue-600 hover:underline">
+            {SITE.contactEmail}
+          </a>
+        </p>
+      </Card>
     </div>
   );
 };

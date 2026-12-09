@@ -1,0 +1,33 @@
+// 사이트 공통 정보. [확인 필요] 항목은 운영 배포 전에 실제 값으로 채워야 합니다.
+export const SITE = {
+  url: 'https://www.aicnsl.com',
+  name: 'AICNSL',
+  legalName: '에이아이씨앤에스엘',
+  nameEn: 'AICNSL Inc.',
+  tagline: '사람의 마음과 일상을 지키는 딥테크 AI',
+  description:
+    '에이아이씨앤에스엘(AICNSL)은 AI 상담 지원, 돌봄 로봇, Physical AI, Edge AI·FPGA, AI 업무 자동화를 연구·개발하는 딥테크 기업입니다.',
+  locale: 'ko_KR',
+  // [확인 필요] 실제 대표 문의 메일 주소로 교체
+  contactEmail: 'contact@aicnsl.com',
+  // [확인 필요] 값이 비어 있으면 화면에 표시하지 않습니다.
+  ceo: '',
+  bizNumber: '',
+  address: '',
+  phone: '',
+  privacyOfficer: '',
+  privacyEffectiveDate: '2026-12-09',
+};
+
+export const FEATURES = {
+  // 로그인·회원가입 진입점 노출 여부. false면 헤더/푸터에 노출되지 않고 /register 라우트도 닫힙니다.
+  // /login, /admin, /app 은 직접 주소로만 접근 가능하며 검색엔진 색인에서 제외됩니다.
+  showAuthEntry: import.meta.env.VITE_SHOW_AUTH_ENTRY === 'true',
+};
+
+export const NAV_ITEMS = [
+  { to: '/', label: '홈', end: true },
+  { to: '/about', label: '회사소개' },
+  { to: '/products', label: '솔루션' },
+  { to: '/faq', label: 'FAQ' },
+];
