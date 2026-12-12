@@ -8,8 +8,8 @@ export const SITE = {
   description:
     '에이아이씨앤에스엘(AICNSL)은 AI 상담 지원, 돌봄 로봇, Physical AI, Edge AI·FPGA, AI 업무 자동화를 연구·개발하는 딥테크 기업입니다.',
   locale: 'ko_KR',
-  // [확인 필요] 실제 대표 문의 메일 주소로 교체
-  contactEmail: 'contact@aicnsl.com',
+  // 대표 문의 메일 (2026-12-12 확인)
+  contactEmail: 'aicnsl@outlook.kr',
   // [확인 필요] 값이 비어 있으면 화면에 표시하지 않습니다.
   ceo: '',
   bizNumber: '',
