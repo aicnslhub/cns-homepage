@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
-import { IMAGES } from '../constants/images';
+import { AREA_ALTS, AREA_IMAGES, IMAGES } from '../constants/images';
 import { BUSINESS_AREAS, FAQS } from '../seo/content';
 import ResponsiveImage from '../components/ResponsiveImage';
-import { PrivacyIllust } from '../components/illustrations';
-import { ILLUSTRATIONS } from '../components/illustrations/map';
 import { Card, CtaBanner, Eyebrow, Lead, Notice, PrimaryLink, SecondaryLink, SectionTitle } from '../components/ui';
 import FaqList from '../components/FaqList';
 
@@ -76,11 +74,15 @@ const Home = ({ isDarkMode }) => {
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {BUSINESS_AREAS.map((b) => {
-            const Illust = ILLUSTRATIONS[b.id];
             return (
               <li key={b.id}>
                 <Card isDarkMode={isDarkMode} className="h-full overflow-hidden flex flex-col hover:border-blue-500/50 transition">
-                  <Illust dark={isDarkMode} className="w-full h-auto" />
+                  <ResponsiveImage
+                    image={AREA_IMAGES.home[b.id]}
+                    alt={AREA_ALTS[b.id]}
+                    sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+                    className="w-full h-auto aspect-[4/3] object-cover"
+                  />
                   <div className="p-6 space-y-2 flex-1 flex flex-col">
                     <p className="text-xs font-bold text-blue-600 tracking-wider uppercase">{b.en}</p>
                     <h3 className={`text-lg font-bold ${strong}`}>{b.name}</h3>
@@ -128,19 +130,23 @@ const Home = ({ isDarkMode }) => {
         <figure className="space-y-3">
           <Card isDarkMode={isDarkMode} className="overflow-hidden p-2">
             <ResponsiveImage
-              image={IMAGES.careNetwork}
-              alt="상담 대상자의 음성과 표정 변화를 살펴 관제 센터와 지자체에 3단계 신호로 알리는 서비스 개념도"
+              image={IMAGES.home.serviceConcept}
+              alt="AI 상담 지원 서비스 개념도: 다문화 가정·독거 어르신·언어 표현이 어려운 분들의 음성·표정·대화 흐름을 AI가 평소 상태와 비교해 위험·주의·안심 3단계 신호로 상담사와 관제 센터, 자치단체·복지기관에 알리고 전문 인력이 최종 판단하는 흐름"
               sizes="(min-width: 1024px) 560px, 100vw"
               className="w-full h-auto rounded-xl"
             />
           </Card>
-          <figcaption className={`text-sm ${muted}`}>서비스 개념도 (이해를 돕기 위한 예시 이미지)</figcaption>
         </figure>
       </section>
 
       {/* 개인정보 보호 설계 */}
       <section aria-labelledby="privacy-title" className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-        <PrivacyIllust dark={isDarkMode} className="w-full h-auto order-last lg:order-first rounded-3xl" />
+        <ResponsiveImage
+          image={IMAGES.home.privacy}
+          alt="음성 데이터를 기기 안에서 먼저 걸러 내고 보안 잠금과 인증을 거쳐 안전하게 다루는 개인정보 보호 설계 일러스트"
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="w-full h-auto order-last lg:order-first rounded-3xl"
+        />
         <div className="space-y-6">
           <Eyebrow>Privacy by Design</Eyebrow>
           <SectionTitle isDarkMode={isDarkMode}>

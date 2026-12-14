@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { IMAGES } from '../constants/images';
+import { AREA_ALTS, AREA_IMAGES } from '../constants/images';
 import { BUSINESS_AREAS } from '../seo/content';
 import ResponsiveImage from '../components/ResponsiveImage';
-import { ILLUSTRATIONS } from '../components/illustrations/map';
 import { Card, CtaBanner, Eyebrow, Lead, Notice } from '../components/ui';
 
 const Products = ({ isDarkMode }) => {
@@ -48,7 +47,6 @@ const Products = ({ isDarkMode }) => {
       </section>
 
       {BUSINESS_AREAS.map((b, i) => {
-        const Illust = ILLUSTRATIONS[b.id];
         const flip = i % 2 === 1;
         return (
           <section
@@ -62,16 +60,21 @@ const Products = ({ isDarkMode }) => {
                 <figure className="space-y-3">
                   <Card isDarkMode={isDarkMode} className="overflow-hidden p-2">
                     <ResponsiveImage
-                      image={IMAGES.architecture}
-                      alt="상담 단말에서 처리한 정보가 보안 전송을 거쳐 클라우드 분석과 3단계 신호로 이어지는 구조 개념도"
+                      image={AREA_IMAGES.products.counseling}
+                      alt="AI 상담 지원 흐름도: 상담 현장의 음성·표정·대화를 AI가 평소 상태 기준선과 비교해 정상·주의·관심 필요 신호와 상담 기록 요약 초안으로 상담사와 기관의 확인을 돕는 과정"
                       sizes="(min-width: 1024px) 560px, 100vw"
                       className="w-full h-auto rounded-xl"
                     />
                   </Card>
-                  <figcaption className={`text-sm ${muted}`}>서비스 구조 개념도 (예시 이미지)</figcaption>
+                  <figcaption className={`text-sm ${muted}`}>서비스 흐름 개념도 (예시 이미지)</figcaption>
                 </figure>
               ) : (
-                <Illust dark={isDarkMode} className="w-full h-auto rounded-3xl" />
+                <ResponsiveImage
+                  image={AREA_IMAGES.products[b.id]}
+                  alt={AREA_ALTS[b.id]}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="w-full h-auto rounded-3xl"
+                />
               )}
             </div>
             <div className="space-y-5">
