@@ -55,7 +55,7 @@ const Header = ({ isDarkMode }) => {
   const open = openedAt === pathname;
 
   const linkClass = (isActive) =>
-    `relative px-3.5 py-2 rounded-full text-[15px] font-semibold tracking-tight transition-colors ${
+    `relative px-3.5 py-2 rounded-full text-[15px] font-semibold tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 ${
       isActive
         ? isDarkMode ? 'text-white bg-white/10' : 'text-blue-700 bg-blue-50'
         : isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/5' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
@@ -134,7 +134,7 @@ const Header = ({ isDarkMode }) => {
                   to={L(item.to)}
                   aria-current={isActive(item) ? 'page' : undefined}
                   className={
-                    `flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold ${
+                    `flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 ${
                       isActive(item)
                         ? isDarkMode ? 'bg-white/10 text-white' : 'bg-blue-50 text-blue-700'
                         : isDarkMode ? 'text-gray-200 hover:bg-white/5' : 'text-gray-800 hover:bg-gray-50'
