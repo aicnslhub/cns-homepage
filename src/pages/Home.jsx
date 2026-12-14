@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AREA_ALTS, AREA_IMAGES, IMAGES } from '../constants/images';
+import { AREA_ALTS, AREA_IMAGES, HOME_ALTS, IMAGES } from '../constants/images';
 import { BUSINESS_AREAS, FAQS } from '../seo/content';
 import ResponsiveImage from '../components/ResponsiveImage';
 import { Card, CtaBanner, Eyebrow, Lead, Notice, PrimaryLink, SecondaryLink, SectionTitle } from '../components/ui';
@@ -79,7 +79,7 @@ const Home = ({ isDarkMode }) => {
                 <Card isDarkMode={isDarkMode} className="h-full overflow-hidden flex flex-col hover:border-blue-500/50 transition">
                   <ResponsiveImage
                     image={AREA_IMAGES.home[b.id]}
-                    alt={AREA_ALTS[b.id]}
+                    alt={HOME_ALTS[b.id] ?? AREA_ALTS[b.id]}
                     sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
                     className="w-full h-auto aspect-[4/3] object-cover"
                   />

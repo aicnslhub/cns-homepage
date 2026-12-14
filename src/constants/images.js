@@ -28,9 +28,9 @@ import homeCareRobot1600 from '../assets/img/home-care-robot-1600.webp';
 import homePhysicalAI640 from '../assets/img/home-physical-ai-640.webp';
 import homePhysicalAI1024 from '../assets/img/home-physical-ai-1024.webp';
 import homePhysicalAI1600 from '../assets/img/home-physical-ai-1600.webp';
-import homeEngine640 from '../assets/img/home-engine-640.webp';
-import homeEngine1024 from '../assets/img/home-engine-1024.webp';
-import homeEngine1600 from '../assets/img/home-engine-1600.webp';
+import homeEdgeAI640 from '../assets/img/home-edge-ai-640.webp';
+import homeEdgeAI1024 from '../assets/img/home-edge-ai-1024.webp';
+import homeEdgeAI1600 from '../assets/img/home-edge-ai-1600.webp';
 import homeAutomation640 from '../assets/img/home-automation-640.webp';
 import homeAutomation1024 from '../assets/img/home-automation-1024.webp';
 import homeAutomation1600 from '../assets/img/home-automation-1600.webp';
@@ -78,7 +78,7 @@ export const IMAGES = {
     counseling: set([[homeCounseling640, 640], [homeCounseling1024, 1024], [homeCounseling1600, 1600]], 2296 / 1728),
     careRobot: set([[homeCareRobot640, 640], [homeCareRobot1024, 1024], [homeCareRobot1600, 1600]], 2262 / 1728),
     physicalAI: set([[homePhysicalAI640, 640], [homePhysicalAI1024, 1024], [homePhysicalAI1600, 1600]], 2324 / 1728),
-    engine: set([[homeEngine640, 640], [homeEngine1024, 1024], [homeEngine1600, 1600]], 2322 / 1728),
+    edgeAI: set([[homeEdgeAI640, 640], [homeEdgeAI1024, 1024], [homeEdgeAI1600, 1600]], 2322 / 1728),
     automation: set([[homeAutomation640, 640], [homeAutomation1024, 1024], [homeAutomation1600, 1600]], 2338 / 1664),
     serviceConcept: set([[homeServiceConcept640, 640], [homeServiceConcept1024, 1024], [homeServiceConcept1600, 1600]], 2262 / 1728),
     privacy: set([[homePrivacy640, 640], [homePrivacy1024, 1024], [homePrivacy1600, 1600]], 2296 / 1792),
@@ -95,14 +95,17 @@ export const IMAGES = {
   team: set([[team640, 640], [team1024, 1024], [team1600, 1600]], 2660 / 1600),
 };
 
-// 사업 분야 id → 화면별 대표 이미지 (홈 Edge AI는 전용 이미지가 없어 솔루션 화면 이미지를 함께 씀)
+// 사업 분야 id → 화면별 대표 이미지. 파일 번호 = 화면 위에서부터의 순서
+// 홈: 01 히어로(기존), 02 상담, 03 돌봄, 04 Physical AI, 05 AI 엔진, 06 Edge AI, 07 자동화, 08 개념도, 09 개인정보
+// 솔루션: 31 상담, 32 돌봄, 33 Physical AI, 34 AI 엔진, 35 Edge AI, 36 자동화
+// home/05.png가 04.png와 같은 파일이라 05 자리(AI 엔진)는 새 05가 올 때까지 솔루션 34번을 씀
 export const AREA_IMAGES = {
   home: {
     counseling: IMAGES.home.counseling,
     'care-robot': IMAGES.home.careRobot,
     'physical-ai': IMAGES.home.physicalAI,
-    engine: IMAGES.home.engine,
-    'edge-ai': IMAGES.products.edgeAI,
+    engine: IMAGES.products.engine,
+    'edge-ai': IMAGES.home.edgeAI,
     automation: IMAGES.home.automation,
   },
   products: {
@@ -113,6 +116,11 @@ export const AREA_IMAGES = {
     'edge-ai': IMAGES.products.edgeAI,
     automation: IMAGES.products.automation,
   },
+};
+
+// 홈 06번(Edge AI) 이미지 전용 대체텍스트
+export const HOME_ALTS = {
+  'edge-ai': '텍스트·음성·표정 신호를 기기 안의 AI 칩이 바로 처리해 결과로 이어지는 온디바이스 AI 일러스트',
 };
 
 // 이미지 대체텍스트 (화면 낭독기·검색엔진용)
