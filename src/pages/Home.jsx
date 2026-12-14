@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AREA_ALTS, AREA_ALTS_EN, AREA_IMAGES, HOME_ALTS, HOME_ALTS_EN, IMAGES } from '../constants/images';
+import { AREA_ALTS, AREA_ALTS_EN, AREA_ALTS_JA, AREA_IMAGES, HOME_ALTS, HOME_ALTS_EN, HOME_ALTS_JA, IMAGES } from '../constants/images';
 import { contentFor } from '../seo/content';
 import { useLang } from '../i18n';
 import ResponsiveImage from '../components/ResponsiveImage';
@@ -86,6 +86,46 @@ const COPY = {
     faqAll: 'View all',
     alts: AREA_ALTS_EN,
     homeAlts: HOME_ALTS_EN,
+  },
+  ja: {
+    heroAlt: 'タブレットで相談支援画面を見ている人',
+    heroTitle: (
+      <>
+        人の心と日常を
+        <br />
+        <span className="text-blue-600">守るAI</span>をつくります
+      </>
+    ),
+    heroLead:
+      'AICNSL（エーアイシーエヌエスエル）は、AI相談支援、ケアロボット、Physical AI、Edge AI・FPGAの研究開発に取り組む韓国のディープテック企業です。人を判断するAIではなく、人が人をよりよく支えられるよう、そばで手助けするAIを目指しています。',
+    ctaPrimary: '導入・実証のご相談',
+    ctaSecondary: 'ソリューションを見る',
+    areasTitle: 'AICNSLの事業分野',
+    areasLead: '相談の現場からケア、ロボット、オンデバイスAIまで、人を支える技術を研究しています。',
+    more: (name) => `${name}の詳細を見る`,
+    flagTitle: '言葉にできなかったサインも、相談員が見逃さないように',
+    flagLead:
+      '多文化家庭、一人暮らしの高齢者、言葉で気持ちを表しにくい方は、困難な状況にあっても自ら助けを求めることが難しい場合があります。AICNSLのAI相談支援ソリューションは、相談中に表れる変化をともに確認し、相談員や機関がより早く気づけるようサポートします。',
+    steps: [
+      { t: '聴いて、見守る', d: '相談中の会話の流れや、声・表情の変化をあわせて確認します。' },
+      { t: 'ふだんと比べる', d: '一度きりの測定ではなく、ご本人のふだんの状態と比較します。' },
+      { t: 'お知らせする', d: '変化があった点を3段階のサインと要約で相談員にお伝えします。' },
+      { t: '人が判断する', d: '最終的な判断と対応は、相談員や機関の専門スタッフが行います。' },
+    ],
+    flagNotice: 'AICNSLのソリューションは、医療的な診断や治療を行わない相談補助ツールです。最終的な判断は専門スタッフが行います。',
+    conceptAlt:
+      'AI相談支援サービスの概念図：多文化家庭・一人暮らしの高齢者・言葉で表現しにくい方の声・表情・会話の流れをAIがふだんの状態と比較し、危険・注意・安心の3段階サインで相談員や見守りセンター、自治体・福祉機関に知らせ、専門スタッフが最終判断する流れ',
+    privacyAlt: '音声データを機器内で先に処理し、セキュリティロックと認証を経て安全に扱う個人情報保護設計のイラスト',
+    privacyTitle: '機微な情報ほど、はじめから保護を前提に設計します',
+    privacyPoints: [
+      ['まず機器の中で処理', '元の音声・映像は可能な限り機器内で処理し、分析に必要な非識別の特徴量を中心に扱うよう設計しています。'],
+      ['必要な分だけ収集', '目的に必要な最小限の情報のみを収集・保管することを原則としています。'],
+      ['機関のセキュリティ要件に合わせて', '導入機関のセキュリティ・個人情報保護の基準に合わせて、構成や運用方法をご相談のうえ決定します。'],
+    ],
+    faqTitle: 'よくあるご質問',
+    faqAll: 'すべて見る',
+    alts: AREA_ALTS_JA,
+    homeAlts: HOME_ALTS_JA,
   },
 };
 

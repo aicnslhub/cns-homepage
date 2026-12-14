@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { AREA_ALTS, AREA_ALTS_EN, AREA_IMAGES } from '../constants/images';
+import { AREA_ALTS, AREA_ALTS_EN, AREA_ALTS_JA, AREA_IMAGES } from '../constants/images';
 import { contentFor } from '../seo/content';
 import { useLang } from '../i18n';
 import ResponsiveImage from '../components/ResponsiveImage';
@@ -28,6 +28,17 @@ const COPY = {
     footNotice:
       'Some solutions are in research, development or pilot stages, and features and specifications may change. Please contact us for availability and timelines.',
     alts: AREA_ALTS_EN,
+  },
+  ja: {
+    title: 'AICNSLのソリューションと研究分野',
+    lead: '相談現場でのAI相談支援を中心に、ケアロボット、Physical AI、オンデバイスAIまで、ひとつの技術基盤の上で研究開発を進めています。',
+    navLabel: 'ソリューション一覧',
+    counselingAlt:
+      'AI相談支援のフロー図：相談現場の声・表情・会話をAIがふだんの状態の基準と比較し、正常・注意・要関心のサインと相談記録の要約案として、相談員と機関の確認をサポートする流れ',
+    counselingCaption: 'サービスの流れ（イメージ図・図中の表記は韓国語）',
+    footNotice:
+      '一部のソリューションは研究開発・実証の段階にあり、機能や仕様は開発の過程で変更される場合があります。導入可能な範囲やスケジュールはお問い合わせください。',
+    alts: AREA_ALTS_JA,
   },
 };
 

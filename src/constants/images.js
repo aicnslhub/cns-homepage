@@ -145,3 +145,16 @@ export const AREA_ALTS_EN = {
 export const HOME_ALTS_EN = {
   'edge-ai': 'Illustration of an on-device AI chip that processes text, voice and facial signals directly',
 };
+
+export const AREA_ALTS_JA = {
+  counseling: 'ヘッドセットを着けた相談員が、声・表情・会話の流れをあわせて確認し、3段階のシグナルを見ているイラスト',
+  'care-robot': '高齢の方とケアロボットが向かい合って会話し、見守りを行っているイラスト',
+  'physical-ai': 'カメラで空間を認識したロボットアームが、物体を安全に持ち上げて運ぶイラスト',
+  engine: 'テキスト・音声・表情の信号が一つのAIエンジンに集まり、分析結果につながるイラスト',
+  'edge-ai': 'マイクとカメラの信号を端末内のAIチップが処理し、キオスク・ロボット・カメラへ送るイラスト',
+  automation: '相談記録や書類が自動化の流れを経て、整理された報告書やファイルになるイラスト',
+};
+
+export const HOME_ALTS_JA = {
+  'edge-ai': 'テキスト・音声・表情の信号を端末内のAIチップがそのまま処理するオンデバイスAIのイラスト',
+};

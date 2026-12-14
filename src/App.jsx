@@ -42,7 +42,7 @@ const PublicLayout = ({ isDarkMode, setIsDarkMode, lang }) => (
         document.getElementById('main')?.focus();
       }}
     >
-      {lang === 'en' ? 'Skip to content' : '본문 바로가기'}
+      {{ en: 'Skip to content', ja: '本文へ移動' }[lang] ?? '본문 바로가기'}
     </a>
     <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
     <main id="main" tabIndex={-1} className="page-container flex-1 max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-12 outline-none">
@@ -96,6 +96,18 @@ const App = () => {
 
           {/* 영어 공개 페이지 (/en/...) */}
           <Route path="/en" element={<PublicLayout {...t} lang="en" />}>
+            <Route index element={<Home {...t} />} />
+            <Route path="about" element={<About {...t} />} />
+            <Route path="products" element={<Products {...t} />} />
+            <Route path="faq" element={<Faq {...t} />} />
+            <Route path="onforge" element={<Onforge {...t} />} />
+            <Route path="inquiry" element={<Inquiry {...t} />} />
+            <Route path="privacy" element={<Privacy {...t} />} />
+            <Route path="*" element={<NotFound {...t} />} />
+          </Route>
+
+          {/* 일본어 공개 페이지 (/ja/...) */}
+          <Route path="/ja" element={<PublicLayout {...t} lang="ja" />}>
             <Route index element={<Home {...t} />} />
             <Route path="about" element={<About {...t} />} />
             <Route path="products" element={<Products {...t} />} />

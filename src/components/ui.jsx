@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 
+// 작은 대문자 라벨은 글자 앞 여백(사이드 베어링) 때문에 큰 제목보다 오른쪽으로 들어가 보입니다.
+// 왼쪽을 아주 조금 당겨 제목·본문·버튼과 시각적으로 같은 선에 맞춥니다.
 export const Eyebrow = ({ children }) => (
-  <p className="text-xs md:text-sm font-bold text-blue-600 uppercase tracking-[0.14em]">{children}</p>
+  <p className="-ml-[0.06em] text-xs md:text-sm font-bold text-blue-600 uppercase tracking-[0.14em]">{children}</p>
 );
 
 export const SectionTitle = ({ as: Tag = 'h2', children, isDarkMode, className = '' }) => (
@@ -72,6 +74,11 @@ const CTA = {
     title: 'Looking for partners to pilot and build with us',
     desc: 'Get in touch about adoption, pilots (PoC), joint research or technology partnerships.',
     button: 'Contact us',
+  },
+  ja: {
+    title: '共に実証し、つくり上げるパートナーを探しています',
+    desc: '機関への導入、実証（PoC）、共同研究、技術提携について、お気軽にお問い合わせください。',
+    button: 'お問い合わせ',
   },
 };
 

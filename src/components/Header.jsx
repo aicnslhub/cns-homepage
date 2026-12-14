@@ -10,7 +10,7 @@ const Arrow = () => (
   </svg>
 );
 
-// KO / EN 전환: 같은 페이지의 다른 언어 주소로 이동
+// KO / EN / JA 전환: 같은 페이지의 다른 언어 주소로 이동
 const LangToggle = ({ isDarkMode, lang, base }) => {
   const item = (code, label, title) => {
     const active = lang === code;
@@ -21,7 +21,7 @@ const LangToggle = ({ isDarkMode, lang, base }) => {
         lang={code}
         aria-current={active ? 'true' : undefined}
         title={title}
-        className={`h-7 min-w-[34px] px-2 inline-flex items-center justify-center rounded-full text-[12px] font-semibold tracking-wide transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 ${
+        className={`h-7 min-w-[32px] px-1.5 sm:px-2 inline-flex items-center justify-center rounded-full text-[12px] font-semibold tracking-wide transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 ${
           active
             ? isDarkMode ? 'bg-white text-gray-900' : 'bg-gray-900 text-white'
             : isDarkMode ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
@@ -34,11 +34,12 @@ const LangToggle = ({ isDarkMode, lang, base }) => {
   return (
     <div
       role="group"
-      aria-label={lang === 'en' ? 'Language' : '언어 선택'}
+      aria-label={{ ko: '언어 선택', en: 'Language', ja: '言語' }[lang]}
       className={`inline-flex items-center gap-0.5 p-0.5 rounded-full border ${isDarkMode ? 'border-white/15' : 'border-gray-200'}`}
     >
       {item('ko', 'KO', '한국어')}
       {item('en', 'EN', 'English')}
+      {item('ja', 'JA', '日本語')}
     </div>
   );
 };
@@ -46,7 +47,11 @@ const LangToggle = ({ isDarkMode, lang, base }) => {
 const Header = ({ isDarkMode }) => {
   const { pathname } = useLocation();
   const { lang, L, base } = useLang();
-  const en = lang === 'en';
+  const T = {
+    ko: { home: 'AICNSL 홈으로', main: '주요 메뉴', mobile: '모바일 메뉴', open: '메뉴 열기', close: '메뉴 닫기' },
+    en: { home: 'AICNSL home', main: 'Main menu', mobile: 'Mobile menu', open: 'Open menu', close: 'Close menu' },
+    ja: { home: 'AICNSL ホーム', main: 'メインメニュー', mobile: 'モバイルメニュー', open: 'メニューを開く', close: 'メニューを閉じる' },
+  }[lang];
   // 현재 메뉴 판별: 언어 접두어와 끝 슬래시(/en/ 등)를 무시하고 비교
   const current = base.replace(/\/+$/, '') || '/';
   const isActive = (item) => (item.end ? current === item.to : current === item.to || current.startsWith(`${item.to}/`));
@@ -79,7 +84,7 @@ const Header = ({ isDarkMode }) => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 md:h-[72px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <Link to={L('/')} className="justify-self-start flex items-center rounded focus-ring" aria-label={en ? 'AICNSL home' : 'AICNSL 홈으로'}>
+        <Link to={L('/')} className="justify-self-start flex items-center rounded focus-ring" aria-label={T.home}>
           <img
             src={isDarkMode ? IMAGES.logoWhite : IMAGES.logoBlack}
             alt="AICNSL"
@@ -89,7 +94,7 @@ const Header = ({ isDarkMode }) => {
           />
         </Link>
 
-        <nav aria-label={en ? 'Main menu' : '주요 메뉴'} className="hidden md:flex items-center gap-1">
+        <nav aria-label={T.main} className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <Link key={item.to} to={L(item.to)} aria-current={isActive(item) ? 'page' : undefined} className={linkClass(isActive(item))}>
               {item.label}
@@ -111,7 +116,7 @@ const Header = ({ isDarkMode }) => {
             className={`md:hidden ${ghostBtn}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={en ? (open ? 'Close menu' : 'Open menu') : open ? '메뉴 닫기' : '메뉴 열기'}
+            aria-label={open ? T.close : T.open}
             onClick={() => setOpenedAt(open ? null : pathname)}
           >
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -124,7 +129,7 @@ const Header = ({ isDarkMode }) => {
       {open && (
         <nav
           id="mobile-menu"
-          aria-label={en ? 'Mobile menu' : '모바일 메뉴'}
+          aria-label={T.mobile}
           className={`md:hidden border-t px-4 pt-3 pb-5 ${isDarkMode ? 'border-white/10 bg-[#0B0F19]' : 'border-gray-200 bg-white'}`}
         >
           <ul className="flex flex-col gap-1">

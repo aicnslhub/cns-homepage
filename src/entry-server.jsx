@@ -15,5 +15,5 @@ export const render = (url) => ({
 });
 
 export { PUBLIC_ROUTES };
-export { BUSINESS_AREAS, BUSINESS_AREAS_EN, FAQS } from './seo/content';
+export { BUSINESS_AREAS, BUSINESS_AREAS_EN, BUSINESS_AREAS_JA, FAQS } from './seo/content';
 export { SITE } from './constants/site';

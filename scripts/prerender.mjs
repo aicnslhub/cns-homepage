@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, PUBLIC_ROUTES, BUSINESS_AREAS, BUSINESS_AREAS_EN, FAQS, SITE } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, PUBLIC_ROUTES, BUSINESS_AREAS, BUSINESS_AREAS_EN, BUSINESS_AREAS_JA, FAQS, SITE } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 const build = (url, attr, lang = 'ko') => {
@@ -42,7 +42,7 @@ const today = new Date().toISOString().slice(0, 10);
 const site = 'https://www.aicnsl.com';
 // 한국어·영어 짝 페이지는 xhtml:link 로 서로 연결 (색인 대상만)
 const indexed = PUBLIC_ROUTES.filter((r) => !r.noindex);
-const baseOf = (p) => (p === '/en' ? '/' : p.startsWith('/en/') ? p.slice(3) : p);
+const baseOf = (p) => (p === '/en' || p === '/ja' ? '/' : /^\/(en|ja)\//.test(p) ? p.slice(3) : p);
 const altLinks = (r) => {
   const pair = indexed.filter((x) => baseOf(x.path) === baseOf(r.path));
   if (pair.length < 2) return '';
@@ -98,6 +98,16 @@ ${PUBLIC_ROUTES.filter((r) => !r.noindex && r.lang === 'en').map((r) => `- [${r.
 
 ### Business areas
 ${BUSINESS_AREAS_EN.map((b) => `- **${b.name}**: ${b.summary}`).join('\n')}
+
+## 日本語
+${SITE.descriptionJa}
+
+AICNSLのソリューションは補助ツールであり、医療的な診断や治療は行いません。最終的な判断は専門スタッフが行います。一部のソリューションは研究開発・実証の段階にあります。
+
+${PUBLIC_ROUTES.filter((r) => !r.noindex && r.lang === 'ja').map((r) => `- [${r.crumb || 'ホーム'}](${site}${r.path}): ${r.description}`).join('\n')}
+
+### 事業分野
+${BUSINESS_AREAS_JA.map((b) => `- **${b.name}**: ${b.summary}`).join('\n')}
 `;
 fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 console.log('  wrote llms.txt');

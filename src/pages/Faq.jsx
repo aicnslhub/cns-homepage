@@ -6,6 +6,7 @@ import { CtaBanner, Eyebrow, Lead } from '../components/ui';
 const COPY = {
   ko: { title: '자주 묻는 질문', lead: 'AICNSL과 솔루션, 개인정보 처리, 도입 절차에 대해 자주 받는 질문을 모았습니다.' },
   en: { title: 'Frequently asked questions', lead: 'Common questions about AICNSL, our solutions, data handling and how to get started.' },
+  ja: { title: 'よくあるご質問', lead: 'AICNSLとソリューション、個人情報の取り扱い、導入の流れについて、よくいただくご質問をまとめました。' },
 };
 
 const Faq = ({ isDarkMode }) => {

@@ -5,6 +5,7 @@ import { useLang } from '../i18n';
 const COPY = {
   ko: { title: '페이지를 찾을 수 없습니다', desc: '주소가 바뀌었거나 삭제된 페이지일 수 있습니다.', home: '홈으로 가기', contact: '문의하기' },
   en: { title: 'Page not found', desc: 'The address may have changed, or the page may have been removed.', home: 'Go to home', contact: 'Contact us' },
+  ja: { title: 'ページが見つかりません', desc: 'アドレスが変更されたか、ページが削除された可能性があります。', home: 'ホームへ戻る', contact: 'お問い合わせ' },
 };
 
 const NotFound = ({ isDarkMode }) => {

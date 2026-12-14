@@ -1,5 +1,5 @@
 import { SITE } from '../constants/site';
-import { BUSINESS_AREAS, BUSINESS_AREAS_EN, FAQS, FAQS_EN } from './content';
+import { BUSINESS_AREAS, FAQS, contentFor } from './content';
 import { getLang, localize, stripLang } from '../i18n';
 
 // 공개(색인 대상) 페이지 메타 정보. sitemap.xml·프리렌더·클라이언트 메타 갱신에 함께 사용됩니다.
@@ -127,8 +127,69 @@ const EN_ROUTES = [
   },
 ];
 
+// 일본어 페이지 (/ja/...). SEO 주체는 항상 AICNSL(에이아이씨앤에스엘)입니다.
+const JA_ROUTES = [
+  {
+    path: '/ja',
+    title: `${SITE.name}（에이아이씨앤에스엘）| 人の心と日常を守るディープテックAI`,
+    description: SITE.descriptionJa,
+    priority: '0.8',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/ja/about',
+    title: `会社概要 | ${SITE.name}`,
+    description: 'AICNSLのミッション、技術の原則、事業分野をご紹介します。人を判断するAIではなく、人を支え、守るAIをつくります。',
+    priority: '0.6',
+    changefreq: 'monthly',
+    crumb: '会社概要',
+  },
+  {
+    path: '/ja/products',
+    title: `ソリューション | AI相談支援・ケアロボット・Physical AI・Edge AI | ${SITE.name}`,
+    description:
+      'AI相談支援、ケアロボット、Physical AI、CNSL AI Engine、Edge AI・FPGA、AI業務自動化など、AICNSLのソリューションと研究分野をご紹介します。',
+    priority: '0.7',
+    changefreq: 'monthly',
+    crumb: 'ソリューション',
+  },
+  {
+    path: '/ja/faq',
+    title: `よくあるご質問 | ${SITE.name}`,
+    description: 'AICNSLの会社概要、AI相談支援ソリューション、個人情報の取り扱い、導入方法についてのよくあるご質問と回答です。',
+    priority: '0.5',
+    changefreq: 'monthly',
+    crumb: 'よくあるご質問',
+  },
+  {
+    path: '/ja/inquiry',
+    title: `お問い合わせ | ${SITE.name}`,
+    description: '機関での導入、実証（PoC）、共同研究、技術提携について、AICNSLへお気軽にお問い合わせください。',
+    priority: '0.6',
+    changefreq: 'yearly',
+    crumb: 'お問い合わせ',
+  },
+  {
+    path: '/ja/privacy',
+    title: `個人情報処理方針（日本語要約） | ${SITE.name}`,
+    description: 'AICNSL Webサイトの個人情報処理方針の日本語要約です。正式な内容は韓国語版です。',
+    priority: '0.2',
+    changefreq: 'yearly',
+    crumb: '個人情報処理方針',
+  },
+  {
+    // 협력사 소개: 색인·sitemap·llms.txt 제외
+    path: '/ja/onforge',
+    title: `協力会社：ONFORGE | ${SITE.name}`,
+    description: 'AICNSLの事業・プラットフォーム分野の協力会社 ONFORGE をご紹介します。AICNSLはAI技術の研究開発を担います。',
+    noindex: true,
+    robots: 'noindex, follow',
+    crumb: '協力会社 ONFORGE',
+  },
+];
+
 const withLang = (list, lang) => list.map((r) => ({ ...r, lang }));
-export const PUBLIC_ROUTES = [...withLang(KO_ROUTES, 'ko'), ...withLang(EN_ROUTES, 'en')];
+export const PUBLIC_ROUTES = [...withLang(KO_ROUTES, 'ko'), ...withLang(EN_ROUTES, 'en'), ...withLang(JA_ROUTES, 'ja')];
 
 export const NOT_FOUND_META = {
   path: '/404',
@@ -146,6 +207,14 @@ const NOT_FOUND_META_EN = {
   lang: 'en',
 };
 
+const NOT_FOUND_META_JA = {
+  path: '/ja/404',
+  title: `ページが見つかりません | ${SITE.name}`,
+  description: 'お探しのページが見つかりませんでした。',
+  noindex: true,
+  lang: 'ja',
+};
+
 // 로그인·관리자 등 비공개 화면은 색인 제외
 export const PRIVATE_META = {
   title: `${SITE.name}`,
@@ -160,20 +229,27 @@ export const getRouteMeta = (pathname) => {
   const found = PUBLIC_ROUTES.find((r) => r.path === p);
   if (found) return found;
   if (/^\/(login|register|admin|app)(\/|$)/.test(p)) return { ...PRIVATE_META, path: p, lang: 'ko' };
-  return getLang(p) === 'en' ? NOT_FOUND_META_EN : NOT_FOUND_META;
+  const l = getLang(p);
+  return l === 'en' ? NOT_FOUND_META_EN : l === 'ja' ? NOT_FOUND_META_JA : NOT_FOUND_META;
 };
 
 const abs = (p) => `${SITE.url}${p === '/' ? '/' : p}`;
 
-// 같은 페이지의 한국어·영어 주소 (둘 다 공개 색인 대상일 때만 hreflang 연결)
+// 같은 페이지의 한국어·영어·일본어 주소 (공개 색인 대상인 언어만 hreflang 연결)
 const indexable = (p) => PUBLIC_ROUTES.some((r) => r.path === p && !r.noindex);
 const alternatesOf = (meta) => {
   const base = stripLang(meta.path);
-  const ko = localize(base, 'ko');
-  const en = localize(base, 'en');
-  if (!indexable(ko) || !indexable(en)) return null;
-  return { ko: abs(ko), en: abs(en) };
+  const out = {};
+  for (const l of ['ko', 'en', 'ja']) {
+    const p = localize(base, l);
+    if (indexable(p)) out[l] = abs(p);
+  }
+  return Object.keys(out).length > 1 ? out : null;
 };
+
+const LOCALE = { ko: SITE.locale, en: SITE.localeEn, ja: SITE.localeJa };
+const TAGLINE = { ko: SITE.tagline, en: SITE.taglineEn, ja: SITE.taglineJa };
+const IN_LANGUAGE = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP' };
 
 const orgLd = {
   '@type': 'Organization',
@@ -189,10 +265,9 @@ const orgLd = {
 };
 
 export const buildJsonLd = (meta) => {
-  const en = meta.lang === 'en';
-  const areas = en ? BUSINESS_AREAS_EN : BUSINESS_AREAS;
-  const faqs = en ? FAQS_EN : FAQS;
-  const inLanguage = en ? 'en-US' : 'ko-KR';
+  const lang = meta.lang || 'ko';
+  const { areas, faqs } = lang === 'ko' ? { areas: BUSINESS_AREAS, faqs: FAQS } : contentFor(lang);
+  const inLanguage = IN_LANGUAGE[lang];
   const graph = [
     orgLd,
     {
@@ -200,7 +275,7 @@ export const buildJsonLd = (meta) => {
       '@id': `${SITE.url}/#website`,
       url: `${SITE.url}/`,
       name: `${SITE.name} 에이아이씨앤에스엘`,
-      inLanguage: ['ko-KR', 'en-US'],
+      inLanguage: ['ko-KR', 'en-US', 'ja-JP'],
       publisher: { '@id': `${SITE.url}/#organization` },
     },
     {
@@ -218,7 +293,7 @@ export const buildJsonLd = (meta) => {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: en ? 'Home' : '홈', item: abs(en ? '/en' : '/') },
+        { '@type': 'ListItem', position: 1, name: { ko: '홈', en: 'Home', ja: 'ホーム' }[lang], item: abs(localize('/', lang)) },
         { '@type': 'ListItem', position: 2, name: meta.crumb, item: abs(meta.path) },
       ],
     });
@@ -238,14 +313,14 @@ export const buildJsonLd = (meta) => {
   if (base === '/products') {
     graph.push({
       '@type': 'ItemList',
-      name: en ? 'AICNSL solutions and research areas' : 'AICNSL 솔루션 및 연구 분야',
+      name: { ko: 'AICNSL 솔루션 및 연구 분야', en: 'AICNSL solutions and research areas', ja: 'AICNSLのソリューションと研究分野' }[lang],
       itemListElement: areas.map((b, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'Service',
           name: b.name,
-          alternateName: en ? undefined : b.en,
+          alternateName: lang === 'ko' ? b.en : undefined,
           description: b.summary,
           url: `${abs(meta.path)}#${b.id}`,
           provider: { '@id': `${SITE.url}/#organization` },
@@ -271,24 +346,25 @@ export const buildHeadTags = (meta) => {
       `<link rel="canonical" href="${url}" />`,
       ...(() => {
         const alt = alternatesOf(meta);
-        if (!alt) return [`<link rel="alternate" hreflang="${meta.lang === 'en' ? 'en' : 'ko'}" href="${url}" />`];
+        if (!alt) return [`<link rel="alternate" hreflang="${meta.lang || 'ko'}" href="${url}" />`];
         return [
-          `<link rel="alternate" hreflang="ko" href="${alt.ko}" />`,
-          `<link rel="alternate" hreflang="en" href="${alt.en}" />`,
-          `<link rel="alternate" hreflang="x-default" href="${alt.ko}" />`,
+          ...Object.entries(alt).map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}" />`),
+          `<link rel="alternate" hreflang="x-default" href="${alt.ko || url}" />`,
         ];
       })(),
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="${esc(SITE.name)}" />`,
-      `<meta property="og:locale" content="${meta.lang === 'en' ? SITE.localeEn : SITE.locale}" />`,
-      `<meta property="og:locale:alternate" content="${meta.lang === 'en' ? SITE.locale : SITE.localeEn}" />`,
+      `<meta property="og:locale" content="${LOCALE[meta.lang || 'ko']}" />`,
+      ...Object.entries(LOCALE)
+        .filter(([l]) => l !== (meta.lang || 'ko'))
+        .map(([, loc]) => `<meta property="og:locale:alternate" content="${loc}" />`),
       `<meta property="og:title" content="${esc(meta.title)}" />`,
       `<meta property="og:description" content="${esc(meta.description)}" />`,
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:image" content="${SITE.url}/og-image.jpg" />`,
       `<meta property="og:image:width" content="1200" />`,
       `<meta property="og:image:height" content="630" />`,
-      `<meta property="og:image:alt" content="AICNSL ${esc(meta.lang === 'en' ? SITE.taglineEn : SITE.tagline)}" />`,
+      `<meta property="og:image:alt" content="AICNSL ${esc(TAGLINE[meta.lang || 'ko'])}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
       `<meta name="twitter:title" content="${esc(meta.title)}" />`,
       `<meta name="twitter:description" content="${esc(meta.description)}" />`,

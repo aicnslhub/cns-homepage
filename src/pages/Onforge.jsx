@@ -69,6 +69,38 @@ const COPY = {
     ctaTitle: 'Designing your company’s next possibilities together',
     ctaDesc: 'For business direction, technical challenges or new platforms, consult ONFORGE directly.',
   },
+  ja: {
+    title: (
+      <>
+        事業を設計し、
+        <br />
+        <span className="text-blue-600">技術で形にします</span>
+      </>
+    ),
+    lead: 'ONFORGE（オンフォージ）は、企業の事業戦略と技術の実行をつなぐビジネスパートナーです。市場の機会を見いだし、持続可能なサービスや事業へと発展させられるよう、企画と開発をともに担います。',
+    visit: 'ONFORGE のWebサイトへ',
+    newWin: '（新しいウィンドウで開きます）',
+    roleTitle: '技術はAICNSLが、事業とプラットフォームはONFORGEが担います',
+    aicnsl: 'AI相談支援、ケアロボット、Physical AI、CNSL AI Engine、Edge AI・FPGAなどの技術研究開発を担当します。',
+    onforge: '事業戦略、技術の事業化、デジタルプラットフォームやオンラインビジネスなど、技術が事業へとつながるプロセスを企画・構築します。',
+    areasTitle: 'ONFORGEの7つの事業領域',
+    areasLead: '戦略、研究開発、技術の事業化からデジタルプラットフォーム、オンラインビジネスまで、事業目標に必要な力をつなぎます。',
+    areas: [
+      ['Business Strategy', '企業経営・事業戦略', '市場と企業の力をあわせて分析し、事業の方向性と実行の優先順位を設計します。'],
+      ['R&D & Commercialization', '国家R&D・技術の事業化', '企業の技術力と事業目標に合った研究開発と事業化の戦略を企画します。'],
+      ['Partnership & Consortium', 'コンソーシアム・企業連携', '企業・研究機関・現場のニーズをつなぎ、共同事業の推進体制を設計します。'],
+      ['Digital Platform Engineering', 'デジタルプラットフォーム開発', 'ユーザー体験、サービスポリシー、データと運用の仕組みをつなぎ、デジタルプラットフォームを開発します。'],
+      ['Web & Commerce', 'Web・コマース構築', '企業の信頼と製品の強みを伝えるデジタルチャネルを企画・構築します。'],
+      ['Brand & Growth', 'ブランディング・マーケティング戦略', '企業と製品の価値をお客様の言葉で伝え、市場参入の戦略を設計します。'],
+      ['Technology Business', 'AI・エッジ・ロボティクスの事業化', 'AI、エッジコンピューティング、ロボティクス技術の産業応用と、技術製品の市場参入を企画します。'],
+    ],
+    howTitle: '企画から実行まで、ひとつの流れで',
+    howLead: '診断や企画にとどまらず、技術的な実現可能性、運用方法、事業化の条件まであわせて検討します。',
+    steps: [['Discover', '現状の把握'], ['Design', '戦略の設計'], ['Build', '開発・検証'], ['Grow', '事業化・改善']],
+    notice: 'ONFORGEのサービスやご相談は、ONFORGEのWebサイト（onforge.co.kr）でご案内しています。本ページの内容は紹介のための要約です。',
+    ctaTitle: '企業の次の可能性を、ともに設計します',
+    ctaDesc: '事業の方向性、技術的な課題、新しいプラットフォームに関するご相談は、ONFORGEで承っています。',
+  },
 };
 
 const ExternalLink = ({ className = '', children, newWin }) => (

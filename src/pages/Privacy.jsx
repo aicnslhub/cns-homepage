@@ -163,9 +163,69 @@ const PrivacyEn = ({ isDarkMode }) => {
   );
 };
 
+// 일본어 요약본. 법적 효력은 한국어 원문에 있습니다.
+const PrivacyJa = ({ isDarkMode }) => {
+  const h2 = `text-xl font-bold pt-6 ${isDarkMode ? 'text-white' : 'text-gray-900'}`;
+  const body = `space-y-3 text-[15px] leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`;
+  return (
+    <article className="tab-page max-w-3xl mx-auto space-y-4" aria-labelledby="privacy-page-title">
+      <h1 id="privacy-page-title" className={`text-3xl md:text-4xl font-black tracking-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+        個人情報処理方針（日本語要約）
+      </h1>
+      <p className={`${body} rounded-xl border px-4 py-3 ${isDarkMode ? 'border-gray-800 bg-gray-900/50' : 'border-gray-200 bg-gray-50'}`}>
+        本ページはご参考のための日本語要約です。正式な内容は{' '}
+        <Link to="/privacy" lang="ko" className="text-blue-600 underline">
+          韓国語の個人情報処理方針（개인정보처리방침）
+        </Link>{' '}
+        であり、内容に相違がある場合は韓国語の原文が優先されます。
+      </p>
+      <section className={body}>
+        <h2 className={h2}>1. 処理の目的</h2>
+        <p>{SITE.nameEn}（{SITE.legalName}）は、本Webサイトを通じた導入・協業のお問い合わせの受付、確認およびご回答の目的に限り、個人情報を処理します。</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>2. 処理する個人情報</h2>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>お問い合わせ（必須）：機関・会社名、氏名、メールアドレス、お問い合わせ内容</li>
+          <li>お問い合わせ（任意）：電話番号</li>
+          <li>自動的に生成される情報：サーバーログ上のアクセス日時、IPアドレス、ブラウザ情報</li>
+        </ul>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>3. 保有期間</h2>
+        <p>お問い合わせ情報は、対応完了後1年間保管したのち削除します。ただし、法令により保存が必要な場合はその期間保管します。</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>4. 第三者提供とホスティング</h2>
+        <p>韓国の個人情報保護法で認められる場合を除き、個人情報を第三者に提供することはありません。本Webサイトは Amazon Web Services（ソウルリージョン）上で運用しています。</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>5. ご本人の権利</h2>
+        <p>ご自身の個人情報の閲覧、訂正、削除、処理停止の請求や同意の撤回は、メールにていつでもご依頼いただけます。</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>6. Cookie について</h2>
+        <p>本Webサイトでは、訪問者の識別やターゲティング広告を目的とした Cookie は使用していません。</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>7. お問い合わせ窓口</h2>
+        <p>
+          メール：{' '}
+          <a href={`mailto:${SITE.contactEmail}`} className="text-blue-600 underline">
+            {SITE.contactEmail}
+          </a>
+        </p>
+        <p>施行日：{SITE.privacyEffectiveDate}</p>
+      </section>
+    </article>
+  );
+};
+
 const Privacy = (props) => {
   const { lang } = useLang();
-  return lang === 'en' ? <PrivacyEn {...props} /> : <PrivacyKo {...props} />;
+  if (lang === 'en') return <PrivacyEn {...props} />;
+  if (lang === 'ja') return <PrivacyJa {...props} />;
+  return <PrivacyKo {...props} />;
 };
 
 export default Privacy;
