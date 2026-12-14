@@ -105,21 +105,19 @@ const Home = ({ isDarkMode }) => {
           alt={c.heroAlt}
           sizes="(min-width: 1152px) 1152px, 100vw"
           priority
-          className="absolute inset-0 w-full h-full object-cover object-[70%_center]"
+          className="w-full h-64 sm:h-80 object-cover object-[72%_center] md:absolute md:inset-0 md:h-full"
         />
-        {/* 글자 뒤(왼쪽)만 가리고 오른쪽 인물은 선명하게. 모바일은 글자가 전체 폭이라 조금 더 덮음 */}
-        <div
-          className={`absolute inset-0 ${
-            isDarkMode
-              ? 'bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/60 md:via-50% md:to-transparent md:to-[68%]'
-              : 'bg-white/70 md:bg-transparent md:bg-gradient-to-r md:from-white/95 md:via-white/80 md:via-45% md:to-transparent md:to-[66%]'
-          }`}
-        />
-        <div className="relative z-10 px-6 py-16 md:px-16 md:py-28 max-w-2xl space-y-6">
+        {/* 그림 위에는 아무 막도 씌우지 않고, 글자만 작은 반투명 패널 위에 올려 선명도를 유지 */}
+        <div className="relative z-10 px-3 -mt-14 pb-3 sm:px-6 md:mt-0 md:p-12 lg:p-14 md:min-h-[540px] md:flex md:items-center">
+          <div
+            className={`max-w-xl rounded-2xl p-6 md:p-9 space-y-5 shadow-xl ${
+              isDarkMode ? 'bg-[#0B0F19]/90 md:bg-[#0B0F19]/80 ring-1 ring-white/10' : 'bg-white/95 md:bg-white/[0.88] ring-1 ring-black/5'
+            }`}
+          >
           <Eyebrow>Deep-tech AI for People</Eyebrow>
           <h1
             id="hero-title"
-            className={`text-3xl md:text-5xl font-black tracking-tight leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}
+            className={`text-3xl md:text-[44px] font-black tracking-tight leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}
           >
             {c.heroTitle}
           </h1>
@@ -129,6 +127,7 @@ const Home = ({ isDarkMode }) => {
             <SecondaryLink to={L('/products')} isDarkMode={isDarkMode}>
               {c.ctaSecondary}
             </SecondaryLink>
+          </div>
           </div>
         </div>
       </section>
