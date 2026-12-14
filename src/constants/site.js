@@ -26,8 +26,8 @@ export const FEATURES = {
 };
 
 export const NAV_ITEMS = [
-  { to: '/', label: '홈', end: true },
-  { to: '/about', label: '회사소개' },
-  { to: '/products', label: '솔루션' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About' },
+  { to: '/products', label: 'Solutions' },
   { to: '/faq', label: 'FAQ' },
 ];

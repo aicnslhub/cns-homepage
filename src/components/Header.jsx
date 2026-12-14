@@ -69,7 +69,7 @@ const Header = ({ isDarkMode, setIsDarkMode }) => {
             to="/inquiry"
             className="hidden sm:inline-flex h-10 items-center px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-sm"
           >
-            도입 문의
+            Contact
           </Link>
           <button
             type="button"
@@ -95,7 +95,7 @@ const Header = ({ isDarkMode, setIsDarkMode }) => {
           className={`md:hidden border-t px-4 pb-4 pt-2 ${isDarkMode ? 'border-gray-800 bg-[#0B0F19]' : 'border-gray-200 bg-white'}`}
         >
           <ul className="flex flex-col">
-            {[...NAV_ITEMS, { to: '/inquiry', label: '도입 문의' }].map((item) => (
+            {[...NAV_ITEMS, { to: '/inquiry', label: 'Contact' }].map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
