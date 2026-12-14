@@ -77,3 +77,32 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── 영어판(/en) 타이포그래피: 한국어보다 글자 폭이 넓어 한 단계 작게, 자간은 조금 좁게 ── */
+[lang='en'] h1 {
+  font-size: clamp(1.75rem, 1.15rem + 2.1vw, 2.5rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em !important;
+  font-weight: 800 !important;
+}
+[lang='en'] h2 {
+  font-size: clamp(1.375rem, 1.05rem + 1.25vw, 1.875rem) !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 800 !important;
+}
+[lang='en'] h3 {
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  [lang='en'] .md\:text-lg {
+    font-size: 1.0625rem !important;
+    line-height: 1.65rem !important;
+  }
+  [lang='en'] .md\:text-base {
+    font-size: 0.9375rem !important;
+  }
+}
+[lang='en'] .text-\[15px\] {
+  font-size: 14.5px !important;
+}

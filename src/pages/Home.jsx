@@ -51,9 +51,9 @@ const COPY = {
     heroAlt: 'A person viewing a counseling support screen on a tablet',
     heroTitle: (
       <>
-        We build AI that <span className="text-blue-600">protects</span>
-        <br />
-        people’s well-being and daily lives
+        AI that <span className="text-blue-600">protects</span> people’s{' '}
+        <br className="hidden md:block" />
+        well-being and daily lives
       </>
     ),
     heroLead:
