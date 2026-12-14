@@ -107,11 +107,12 @@ const Home = ({ isDarkMode }) => {
           priority
           className="absolute inset-0 w-full h-full object-cover object-[70%_center]"
         />
+        {/* 글자 뒤(왼쪽)만 가리고 오른쪽 인물은 선명하게. 모바일은 글자가 전체 폭이라 조금 더 덮음 */}
         <div
           className={`absolute inset-0 ${
             isDarkMode
-              ? 'bg-gradient-to-r from-black/85 via-black/65 to-black/20'
-              : 'bg-gradient-to-r from-white/95 via-white/85 to-white/10'
+              ? 'bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/60 md:via-50% md:to-transparent md:to-[68%]'
+              : 'bg-white/70 md:bg-transparent md:bg-gradient-to-r md:from-white/95 md:via-white/80 md:via-45% md:to-transparent md:to-[66%]'
           }`}
         />
         <div className="relative z-10 px-6 py-16 md:px-16 md:py-28 max-w-2xl space-y-6">
