@@ -12,6 +12,7 @@ const Seo = () => {
 
   useEffect(() => {
     const meta = getRouteMeta(pathname);
+    document.documentElement.lang = meta.lang === 'en' ? 'en' : 'ko';
     const head = document.head;
     const current = head.querySelector('title');
     if (current && current.textContent === meta.title && !meta.noindex) return;

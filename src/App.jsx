@@ -27,8 +27,9 @@ const AdminReport = lazy(() => import('./pages/admin/AdminReport'));
 
 const THEME_KEY = 'aicnsl_theme';
 
-const PublicLayout = ({ isDarkMode, setIsDarkMode }) => (
+const PublicLayout = ({ isDarkMode, setIsDarkMode, lang }) => (
   <div
+    lang={lang}
     className={`w-full min-h-screen flex flex-col antialiased ${
       isDarkMode ? 'bg-[#0B0F19] text-gray-100' : 'bg-gray-50 text-gray-800'
     }`}
@@ -41,7 +42,7 @@ const PublicLayout = ({ isDarkMode, setIsDarkMode }) => (
         document.getElementById('main')?.focus();
       }}
     >
-      본문 바로가기
+      {lang === 'en' ? 'Skip to content' : '본문 바로가기'}
     </a>
     <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
     <main id="main" tabIndex={-1} className="page-container flex-1 max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-12 outline-none">
@@ -81,7 +82,7 @@ const App = () => {
       <Suspense fallback={null}>
         <Routes>
           {/* 공개 홈페이지 */}
-          <Route element={<PublicLayout {...t} />}>
+          <Route element={<PublicLayout {...t} lang="ko" />}>
             <Route path="/" element={<Home {...t} />} />
             <Route path="/home" element={<Home {...t} />} />
             <Route path="/about" element={<About {...t} />} />
@@ -90,6 +91,18 @@ const App = () => {
             <Route path="/onforge" element={<Onforge {...t} />} />
             <Route path="/inquiry" element={<Inquiry {...t} />} />
             <Route path="/privacy" element={<Privacy {...t} />} />
+            <Route path="*" element={<NotFound {...t} />} />
+          </Route>
+
+          {/* 영어 공개 페이지 (/en/...) */}
+          <Route path="/en" element={<PublicLayout {...t} lang="en" />}>
+            <Route index element={<Home {...t} />} />
+            <Route path="about" element={<About {...t} />} />
+            <Route path="products" element={<Products {...t} />} />
+            <Route path="faq" element={<Faq {...t} />} />
+            <Route path="onforge" element={<Onforge {...t} />} />
+            <Route path="inquiry" element={<Inquiry {...t} />} />
+            <Route path="privacy" element={<Privacy {...t} />} />
             <Route path="*" element={<NotFound {...t} />} />
           </Route>
 

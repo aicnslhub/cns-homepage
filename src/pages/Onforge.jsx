@@ -1,26 +1,77 @@
 import { Card, Eyebrow, Lead, Notice, SectionTitle } from '../components/ui';
+import { useLang } from '../i18n';
 
 // ONFORGE 소개 페이지. 내용은 onforge.co.kr 공개 소개 문구를 바탕으로 요약했습니다.
 const ONFORGE_URL = 'https://www.onforge.co.kr/';
 
-const AREAS = [
-  ['Business Strategy', '기업 경영·사업전략', '시장과 기업의 역량을 함께 분석해 사업 방향과 실행 우선순위를 설계합니다.'],
-  ['R&D & Commercialization', '국가 R&D·기술사업화', '기업의 기술 역량과 사업 목표에 맞는 연구개발 및 사업화 전략을 기획합니다.'],
-  ['Partnership & Consortium', '컨소시엄·기업협력', '기업·연구기관·현장 수요처의 역량을 연결하고 공동사업의 수행 구조를 설계합니다.'],
-  ['Digital Platform Engineering', '디지털 플랫폼 개발', '사용자 경험, 서비스 정책, 데이터와 운영 구조를 연결해 디지털 플랫폼을 개발합니다.'],
-  ['Web & Commerce', '웹·커머스 구축', '기업의 신뢰와 제품 경쟁력을 전달하는 디지털 채널을 기획하고 구축합니다.'],
-  ['Brand & Growth', '브랜딩·마케팅 전략', '기업과 제품의 가치를 고객의 언어로 전달하고 시장 접근 전략을 설계합니다.'],
-  ['Technology Business', 'AI·Edge·로보틱스 사업화', 'AI, 엣지 컴퓨팅, 로보틱스 기술의 산업 적용과 기술제품의 시장 진입을 기획합니다.'],
-];
+const COPY = {
+  ko: {
+    title: (
+      <>
+        사업을 설계하고,
+        <br />
+        <span className="text-blue-600">기술로 구현합니다</span>
+      </>
+    ),
+    lead: '온포지(ONFORGE)는 기업의 사업전략과 기술 실행을 연결하는 비즈니스 파트너입니다. 시장의 기회를 발견하고, 지속 가능한 서비스와 사업으로 발전시킬 수 있도록 기획과 개발을 함께 수행합니다.',
+    visit: 'ONFORGE 홈페이지 바로가기',
+    newWin: '(새 창)',
+    roleTitle: '기술은 AICNSL이, 사업과 플랫폼은 ONFORGE가',
+    aicnsl: 'AI 상담 지원, 돌봄 로봇, Physical AI, CNSL AI Engine, Edge AI·FPGA 등 기술 연구개발을 맡습니다.',
+    onforge: '사업전략, 기술사업화, 디지털 플랫폼과 온라인 비즈니스 등 기술이 사업으로 이어지는 과정을 기획하고 구축합니다.',
+    areasTitle: 'ONFORGE의 일곱 가지 사업 영역',
+    areasLead: '전략, 연구개발, 기술사업화부터 디지털 플랫폼과 온라인 비즈니스까지 사업 목표에 필요한 역량을 연결합니다.',
+    areas: [
+      ['Business Strategy', '기업 경영·사업전략', '시장과 기업의 역량을 함께 분석해 사업 방향과 실행 우선순위를 설계합니다.'],
+      ['R&D & Commercialization', '국가 R&D·기술사업화', '기업의 기술 역량과 사업 목표에 맞는 연구개발 및 사업화 전략을 기획합니다.'],
+      ['Partnership & Consortium', '컨소시엄·기업협력', '기업·연구기관·현장 수요처의 역량을 연결하고 공동사업의 수행 구조를 설계합니다.'],
+      ['Digital Platform Engineering', '디지털 플랫폼 개발', '사용자 경험, 서비스 정책, 데이터와 운영 구조를 연결해 디지털 플랫폼을 개발합니다.'],
+      ['Web & Commerce', '웹·커머스 구축', '기업의 신뢰와 제품 경쟁력을 전달하는 디지털 채널을 기획하고 구축합니다.'],
+      ['Brand & Growth', '브랜딩·마케팅 전략', '기업과 제품의 가치를 고객의 언어로 전달하고 시장 접근 전략을 설계합니다.'],
+      ['Technology Business', 'AI·Edge·로보틱스 사업화', 'AI, 엣지 컴퓨팅, 로보틱스 기술의 산업 적용과 기술제품의 시장 진입을 기획합니다.'],
+    ],
+    howTitle: '기획에서 실행까지, 하나의 흐름으로',
+    howLead: '진단과 기획에 그치지 않고 기술적 실현 가능성, 운영 방식, 사업화 조건을 함께 검토합니다.',
+    steps: [['Discover', '현황 진단'], ['Design', '전략 설계'], ['Build', '개발·검증'], ['Grow', '사업화·개선']],
+    notice: 'ONFORGE의 서비스와 상담은 ONFORGE 홈페이지(onforge.co.kr)에서 안내합니다. 이 페이지의 내용은 소개를 위한 요약입니다.',
+    ctaTitle: '기업의 다음 가능성을 함께 설계합니다',
+    ctaDesc: '사업 방향, 기술 과제, 새로운 플랫폼에 대한 상담은 ONFORGE에서 받으실 수 있습니다.',
+  },
+  en: {
+    title: (
+      <>
+        Designing the business,
+        <br />
+        <span className="text-blue-600">building it with technology</span>
+      </>
+    ),
+    lead: 'ONFORGE is a business partner that connects corporate strategy with technical execution. It helps companies find market opportunities and turn them into sustainable services and businesses, handling planning and development together.',
+    visit: 'Visit the ONFORGE website',
+    newWin: '(opens in a new window)',
+    roleTitle: 'AICNSL builds the technology. ONFORGE builds the business and platforms.',
+    aicnsl: 'Leads technology R&D, including AI counseling support, care robotics, Physical AI, the CNSL AI Engine, and Edge AI & FPGA.',
+    onforge: 'Plans and builds the path from technology to business, including strategy, commercialization, digital platforms and online business.',
+    areasTitle: 'ONFORGE’s seven business areas',
+    areasLead: 'From strategy, R&D and commercialization to digital platforms and online business, ONFORGE brings together the capabilities each goal needs.',
+    areas: [
+      ['Business Strategy', 'Management & business strategy', 'Analyzes the market and the company’s capabilities to set direction and execution priorities.'],
+      ['R&D & Commercialization', 'National R&D & commercialization', 'Plans R&D and commercialization strategies that fit the company’s technology and goals.'],
+      ['Partnership & Consortium', 'Consortia & partnerships', 'Connects companies, research institutes and field partners, and designs how joint projects are run.'],
+      ['Digital Platform Engineering', 'Digital platform development', 'Develops digital platforms that connect user experience, service policy, data and operations.'],
+      ['Web & Commerce', 'Web & commerce', 'Plans and builds digital channels that convey a company’s credibility and product strengths.'],
+      ['Brand & Growth', 'Branding & marketing strategy', 'Communicates company and product value in customers’ language and designs go-to-market strategies.'],
+      ['Technology Business', 'AI, edge & robotics commercialization', 'Plans industrial applications of AI, edge computing and robotics, and market entry for technology products.'],
+    ],
+    howTitle: 'From planning to execution, in one flow',
+    howLead: 'Beyond assessment and planning, ONFORGE reviews technical feasibility, operations and commercialization conditions together.',
+    steps: [['Discover', 'Assess the current state'], ['Design', 'Design the strategy'], ['Build', 'Develop and validate'], ['Grow', 'Commercialize and improve']],
+    notice: 'ONFORGE’s services and consultations are provided through the ONFORGE website (onforge.co.kr). This page is a brief introduction.',
+    ctaTitle: 'Designing your company’s next possibilities together',
+    ctaDesc: 'For business direction, technical challenges or new platforms, consult ONFORGE directly.',
+  },
+};
 
-const STEPS = [
-  ['Discover', '현황 진단'],
-  ['Design', '전략 설계'],
-  ['Build', '개발·검증'],
-  ['Grow', '사업화·개선'],
-];
-
-const ExternalLink = ({ className = '', children }) => (
+const ExternalLink = ({ className = '', children, newWin }) => (
   <a
     href={ONFORGE_URL}
     target="_blank"
@@ -29,11 +80,13 @@ const ExternalLink = ({ className = '', children }) => (
   >
     {children}
     <span aria-hidden="true">↗</span>
-    <span className="sr-only">(새 창)</span>
+    <span className="sr-only">{newWin}</span>
   </a>
 );
 
 const Onforge = ({ isDarkMode }) => {
+  const { lang } = useLang();
+  const c = COPY[lang];
   const muted = isDarkMode ? 'text-gray-400' : 'text-gray-600';
   const strong = isDarkMode ? 'text-gray-100' : 'text-gray-900';
 
@@ -43,16 +96,11 @@ const Onforge = ({ isDarkMode }) => {
       <section aria-labelledby="onforge-title" className="max-w-3xl space-y-5 reveal-1">
         <Eyebrow>ONFORGE · Digital Business Builder</Eyebrow>
         <h1 id="onforge-title" className={`text-3xl md:text-5xl font-black leading-tight tracking-tight ${strong}`}>
-          사업을 설계하고,
-          <br />
-          <span className="text-blue-600">기술로 구현합니다</span>
+          {c.title}
         </h1>
-        <Lead isDarkMode={isDarkMode}>
-          온포지(ONFORGE)는 기업의 사업전략과 기술 실행을 연결하는 비즈니스 파트너입니다. 시장의 기회를 발견하고,
-          지속 가능한 서비스와 사업으로 발전시킬 수 있도록 기획과 개발을 함께 수행합니다.
-        </Lead>
+        <Lead isDarkMode={isDarkMode}>{c.lead}</Lead>
         <div className="pt-2">
-          <ExternalLink className="bg-blue-600 hover:bg-blue-500 text-white shadow-md">ONFORGE 홈페이지 바로가기</ExternalLink>
+          <ExternalLink newWin={c.newWin} className="bg-blue-600 hover:bg-blue-500 text-white shadow-md">{c.visit}</ExternalLink>
         </div>
       </section>
 
@@ -61,7 +109,7 @@ const Onforge = ({ isDarkMode }) => {
         <div className="max-w-2xl space-y-3">
           <Eyebrow>AICNSL × ONFORGE</Eyebrow>
           <SectionTitle isDarkMode={isDarkMode}>
-            <span id="onforge-role-title">기술은 AICNSL이, 사업과 플랫폼은 ONFORGE가</span>
+            <span id="onforge-role-title">{c.roleTitle}</span>
           </SectionTitle>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -69,14 +117,14 @@ const Onforge = ({ isDarkMode }) => {
             <p className="text-xs font-bold text-blue-600 tracking-wider uppercase">Research & Engineering</p>
             <h3 className={`text-xl font-bold ${strong}`}>AICNSL</h3>
             <p className={`text-[15px] leading-relaxed ${muted}`}>
-              AI 상담 지원, 돌봄 로봇, Physical AI, CNSL AI Engine, Edge AI·FPGA 등 기술 연구개발을 맡습니다.
+              {c.aicnsl}
             </p>
           </Card>
           <Card isDarkMode={isDarkMode} className="p-6 md:p-8 space-y-3">
             <p className="text-xs font-bold text-blue-600 tracking-wider uppercase">Strategy & Business</p>
             <h3 className={`text-xl font-bold ${strong}`}>ONFORGE</h3>
             <p className={`text-[15px] leading-relaxed ${muted}`}>
-              사업전략, 기술사업화, 디지털 플랫폼과 온라인 비즈니스 등 기술이 사업으로 이어지는 과정을 기획하고 구축합니다.
+              {c.onforge}
             </p>
           </Card>
         </div>
@@ -87,14 +135,12 @@ const Onforge = ({ isDarkMode }) => {
         <div className="max-w-2xl space-y-3">
           <Eyebrow>What We Do</Eyebrow>
           <SectionTitle isDarkMode={isDarkMode}>
-            <span id="onforge-areas-title">ONFORGE의 일곱 가지 사업 영역</span>
+            <span id="onforge-areas-title">{c.areasTitle}</span>
           </SectionTitle>
-          <Lead isDarkMode={isDarkMode}>
-            전략, 연구개발, 기술사업화부터 디지털 플랫폼과 온라인 비즈니스까지 사업 목표에 필요한 역량을 연결합니다.
-          </Lead>
+          <Lead isDarkMode={isDarkMode}>{c.areasLead}</Lead>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {AREAS.map(([en, name, desc], i) => (
+          {c.areas.map(([en, name, desc], i) => (
             <li key={en}>
               <Card isDarkMode={isDarkMode} className="h-full p-6 space-y-2">
                 <p className="text-xs font-bold text-blue-600 tracking-wider uppercase">
@@ -113,14 +159,12 @@ const Onforge = ({ isDarkMode }) => {
         <div className="max-w-2xl space-y-3">
           <Eyebrow>How We Work</Eyebrow>
           <SectionTitle isDarkMode={isDarkMode}>
-            <span id="onforge-how-title">기획에서 실행까지, 하나의 흐름으로</span>
+            <span id="onforge-how-title">{c.howTitle}</span>
           </SectionTitle>
-          <Lead isDarkMode={isDarkMode}>
-            진단과 기획에 그치지 않고 기술적 실현 가능성, 운영 방식, 사업화 조건을 함께 검토합니다.
-          </Lead>
+          <Lead isDarkMode={isDarkMode}>{c.howLead}</Lead>
         </div>
         <ol className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {STEPS.map(([en, ko], i) => (
+          {c.steps.map(([en, ko], i) => (
             <li key={en}>
               <Card isDarkMode={isDarkMode} className="h-full p-5 space-y-2">
                 <span className="inline-flex h-8 w-8 rounded-full bg-blue-600 text-white text-sm font-bold items-center justify-center">
@@ -134,10 +178,7 @@ const Onforge = ({ isDarkMode }) => {
         </ol>
       </section>
 
-      <Notice isDarkMode={isDarkMode}>
-        ONFORGE의 서비스와 상담은 ONFORGE 홈페이지(onforge.co.kr)에서 안내합니다. 이 페이지의 내용은 소개를 위한
-        요약입니다.
-      </Notice>
+      <Notice isDarkMode={isDarkMode}>{c.notice}</Notice>
 
       {/* 바로가기 */}
       <section
@@ -146,11 +187,11 @@ const Onforge = ({ isDarkMode }) => {
       >
         <div className="space-y-2">
           <h2 id="onforge-cta-title" className="text-2xl md:text-3xl font-black tracking-tight">
-            기업의 다음 가능성을 함께 설계합니다
+            {c.ctaTitle}
           </h2>
-          <p className="text-blue-100 text-base">사업 방향, 기술 과제, 새로운 플랫폼에 대한 상담은 ONFORGE에서 받으실 수 있습니다.</p>
+          <p className="text-blue-100 text-base">{c.ctaDesc}</p>
         </div>
-        <ExternalLink className="bg-white text-blue-800 hover:bg-blue-50 shrink-0">onforge.co.kr</ExternalLink>
+        <ExternalLink newWin={c.newWin} className="bg-white text-blue-800 hover:bg-blue-50 shrink-0">onforge.co.kr</ExternalLink>
       </section>
     </div>
   );

@@ -8,6 +8,11 @@ export const SITE = {
   description:
     '에이아이씨앤에스엘(AICNSL)은 AI 상담 지원, 돌봄 로봇, Physical AI, Edge AI·FPGA, AI 업무 자동화를 연구·개발하는 딥테크 기업입니다.',
   locale: 'ko_KR',
+  // English
+  taglineEn: 'Deep-tech AI that protects people’s well-being and daily lives',
+  descriptionEn:
+    'AICNSL (에이아이씨앤에스엘) is a Korean deep-tech company researching and developing AI counseling support, care robotics, Physical AI, Edge AI and FPGA, and AI automation.',
+  localeEn: 'en_US',
   // 대표 문의 메일 (2026-12-12 확인)
   contactEmail: 'aicnsl@outlook.kr',
   // [확인 필요] 값이 비어 있으면 화면에 표시하지 않습니다.

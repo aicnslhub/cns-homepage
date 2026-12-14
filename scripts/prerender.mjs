@@ -8,12 +8,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, PUBLIC_ROUTES, BUSINESS_AREAS, FAQS, SITE } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, PUBLIC_ROUTES, BUSINESS_AREAS, BUSINESS_AREAS_EN, FAQS, SITE } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-const build = (url, attr) => {
+const build = (url, attr, lang = 'ko') => {
   const { html, head } = render(url);
   return template
+    .replace('<html lang="ko">', `<html lang="${lang}">`)
     .replace('<!--app-head-->', head)
     .replace('<div id="root"><!--app-html--></div>', `<div id="root" data-prerendered="${attr}">${html}</div>`);
 };
@@ -26,7 +27,7 @@ const write = (rel, content) => {
 };
 
 for (const r of PUBLIC_ROUTES) {
-  const page = build(r.path, r.path);
+  const page = build(r.path, r.path, r.lang);
   if (r.path === '/') {
     write('index.html', page);
     write('home/index.html', page);
@@ -39,16 +40,30 @@ write('404.html', build('/404', '/404'));
 
 const today = new Date().toISOString().slice(0, 10);
 const site = 'https://www.aicnsl.com';
+// 한국어·영어 짝 페이지는 xhtml:link 로 서로 연결 (색인 대상만)
+const indexed = PUBLIC_ROUTES.filter((r) => !r.noindex);
+const baseOf = (p) => (p === '/en' ? '/' : p.startsWith('/en/') ? p.slice(3) : p);
+const altLinks = (r) => {
+  const pair = indexed.filter((x) => baseOf(x.path) === baseOf(r.path));
+  if (pair.length < 2) return '';
+  const ko = pair.find((x) => x.lang === 'ko');
+  return (
+    pair.map((x) => `\n    <xhtml:link rel="alternate" hreflang="${x.lang}" href="${site}${x.path}"/>`).join('') +
+    (ko ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site}${ko.path}"/>` : '')
+  );
+};
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PUBLIC_ROUTES.filter((r) => !r.noindex).map(
-  (r) => `  <url>
-    <loc>${site}${r.path}</loc>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${indexed
+  .map(
+    (r) => `  <url>
+    <loc>${site}${r.path}</loc>${altLinks(r)}
     <lastmod>${today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`,
-).join('\n')}
+  )
+  .join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
@@ -62,7 +77,7 @@ const llms = `# ${SITE.name} (${SITE.legalName})
 AICNSL의 솔루션은 의료적 진단이나 치료를 하지 않는 보조 도구이며, 최종 판단은 전문 인력이 합니다. 일부 솔루션은 연구개발 및 실증 단계에 있습니다.
 
 ## 주요 페이지
-${PUBLIC_ROUTES.filter((r) => !r.noindex).map((r) => `- [${r.crumb || '홈'}](${site}${r.path}): ${r.description}`).join('\n')}
+${PUBLIC_ROUTES.filter((r) => !r.noindex && r.lang === 'ko').map((r) => `- [${r.crumb || '홈'}](${site}${r.path}): ${r.description}`).join('\n')}
 
 ## 사업 분야
 ${BUSINESS_AREAS.map((b) => `- **${b.name} (${b.en})**: ${b.summary}`).join('\n')}
@@ -73,6 +88,16 @@ ${FAQS.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 ## 문의
 - 도입·협력 문의: ${site}/inquiry
 - 이메일: ${SITE.contactEmail}
+
+## English
+${SITE.descriptionEn}
+
+AICNSL's solutions are assistive tools. They do not diagnose or treat any condition, and final decisions are made by qualified professionals. Some solutions are in research, development or pilot stages.
+
+${PUBLIC_ROUTES.filter((r) => !r.noindex && r.lang === 'en').map((r) => `- [${r.crumb || 'Home'}](${site}${r.path}): ${r.description}`).join('\n')}
+
+### Business areas
+${BUSINESS_AREAS_EN.map((b) => `- **${b.name}**: ${b.summary}`).join('\n')}
 `;
 fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 console.log('  wrote llms.txt');

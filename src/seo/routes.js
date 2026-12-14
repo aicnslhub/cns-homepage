@@ -1,8 +1,9 @@
 import { SITE } from '../constants/site';
-import { BUSINESS_AREAS, FAQS } from './content';
+import { BUSINESS_AREAS, BUSINESS_AREAS_EN, FAQS, FAQS_EN } from './content';
+import { getLang, localize, stripLang } from '../i18n';
 
 // 공개(색인 대상) 페이지 메타 정보. sitemap.xml·프리렌더·클라이언트 메타 갱신에 함께 사용됩니다.
-export const PUBLIC_ROUTES = [
+const KO_ROUTES = [
   {
     path: '/',
     title: `${SITE.name} 에이아이씨앤에스엘 | ${SITE.tagline}`,
@@ -64,11 +65,85 @@ export const PUBLIC_ROUTES = [
   },
 ];
 
+// 영어 페이지 (/en/...). SEO 주체는 항상 AICNSL(에이아이씨앤에스엘)입니다.
+const EN_ROUTES = [
+  {
+    path: '/en',
+    title: `${SITE.name} (에이아이씨앤에스엘) | Deep-tech AI for people’s well-being`,
+    description: SITE.descriptionEn,
+    priority: '0.8',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/en/about',
+    title: `About | ${SITE.name}`,
+    description:
+      'AICNSL’s mission, principles and business areas. We build AI that helps and protects people, not AI that judges them.',
+    priority: '0.6',
+    changefreq: 'monthly',
+    crumb: 'About',
+  },
+  {
+    path: '/en/products',
+    title: `Solutions | AI Counseling Support, Care Robotics, Physical AI, Edge AI | ${SITE.name}`,
+    description:
+      'AICNSL’s solutions and research areas: AI counseling support, care robotics, Physical AI, the CNSL AI Engine, Edge AI & FPGA, and AI automation.',
+    priority: '0.7',
+    changefreq: 'monthly',
+    crumb: 'Solutions',
+  },
+  {
+    path: '/en/faq',
+    title: `FAQ | ${SITE.name}`,
+    description: 'Frequently asked questions about AICNSL, its AI counseling support solution, data handling and how to get started.',
+    priority: '0.5',
+    changefreq: 'monthly',
+    crumb: 'FAQ',
+  },
+  {
+    path: '/en/inquiry',
+    title: `Contact | ${SITE.name}`,
+    description: 'Contact AICNSL about adoption, pilots (PoC), joint research or technology partnerships.',
+    priority: '0.6',
+    changefreq: 'yearly',
+    crumb: 'Contact',
+  },
+  {
+    path: '/en/privacy',
+    title: `Privacy Policy (English summary) | ${SITE.name}`,
+    description: 'English summary of the AICNSL website privacy policy. The Korean version is official.',
+    priority: '0.2',
+    changefreq: 'yearly',
+    crumb: 'Privacy Policy',
+  },
+  {
+    // 협력사 소개: 색인·sitemap·llms.txt 제외
+    path: '/en/onforge',
+    title: `Partner: ONFORGE | ${SITE.name}`,
+    description: 'An introduction to ONFORGE, AICNSL’s business and platform partner. AICNSL leads AI technology R&D.',
+    noindex: true,
+    robots: 'noindex, follow',
+    crumb: 'Partner ONFORGE',
+  },
+];
+
+const withLang = (list, lang) => list.map((r) => ({ ...r, lang }));
+export const PUBLIC_ROUTES = [...withLang(KO_ROUTES, 'ko'), ...withLang(EN_ROUTES, 'en')];
+
 export const NOT_FOUND_META = {
   path: '/404',
   title: `페이지를 찾을 수 없습니다 | ${SITE.name}`,
   description: '요청하신 페이지를 찾을 수 없습니다.',
   noindex: true,
+  lang: 'ko',
+};
+
+const NOT_FOUND_META_EN = {
+  path: '/en/404',
+  title: `Page not found | ${SITE.name}`,
+  description: 'The page you requested could not be found.',
+  noindex: true,
+  lang: 'en',
 };
 
 // 로그인·관리자 등 비공개 화면은 색인 제외
@@ -84,11 +159,21 @@ export const getRouteMeta = (pathname) => {
   const p = normalize(pathname);
   const found = PUBLIC_ROUTES.find((r) => r.path === p);
   if (found) return found;
-  if (/^\/(login|register|admin|app)(\/|$)/.test(p)) return { ...PRIVATE_META, path: p };
-  return NOT_FOUND_META;
+  if (/^\/(login|register|admin|app)(\/|$)/.test(p)) return { ...PRIVATE_META, path: p, lang: 'ko' };
+  return getLang(p) === 'en' ? NOT_FOUND_META_EN : NOT_FOUND_META;
 };
 
 const abs = (p) => `${SITE.url}${p === '/' ? '/' : p}`;
+
+// 같은 페이지의 한국어·영어 주소 (둘 다 공개 색인 대상일 때만 hreflang 연결)
+const indexable = (p) => PUBLIC_ROUTES.some((r) => r.path === p && !r.noindex);
+const alternatesOf = (meta) => {
+  const base = stripLang(meta.path);
+  const ko = localize(base, 'ko');
+  const en = localize(base, 'en');
+  if (!indexable(ko) || !indexable(en)) return null;
+  return { ko: abs(ko), en: abs(en) };
+};
 
 const orgLd = {
   '@type': 'Organization',
@@ -98,11 +183,16 @@ const orgLd = {
   url: `${SITE.url}/`,
   logo: `${SITE.url}/icon-512.png`,
   description: SITE.description,
+  disambiguatingDescription: SITE.descriptionEn,
   email: SITE.contactEmail || undefined,
   knowsAbout: BUSINESS_AREAS.map((b) => b.en),
 };
 
 export const buildJsonLd = (meta) => {
+  const en = meta.lang === 'en';
+  const areas = en ? BUSINESS_AREAS_EN : BUSINESS_AREAS;
+  const faqs = en ? FAQS_EN : FAQS;
+  const inLanguage = en ? 'en-US' : 'ko-KR';
   const graph = [
     orgLd,
     {
@@ -110,7 +200,7 @@ export const buildJsonLd = (meta) => {
       '@id': `${SITE.url}/#website`,
       url: `${SITE.url}/`,
       name: `${SITE.name} 에이아이씨앤에스엘`,
-      inLanguage: 'ko-KR',
+      inLanguage: ['ko-KR', 'en-US'],
       publisher: { '@id': `${SITE.url}/#organization` },
     },
     {
@@ -119,7 +209,7 @@ export const buildJsonLd = (meta) => {
       url: abs(meta.path),
       name: meta.title,
       description: meta.description,
-      inLanguage: 'ko-KR',
+      inLanguage,
       isPartOf: { '@id': `${SITE.url}/#website` },
       about: { '@id': `${SITE.url}/#organization` },
     },
@@ -128,35 +218,36 @@ export const buildJsonLd = (meta) => {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: '홈', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 1, name: en ? 'Home' : '홈', item: abs(en ? '/en' : '/') },
         { '@type': 'ListItem', position: 2, name: meta.crumb, item: abs(meta.path) },
       ],
     });
   }
-  if (meta.path === '/faq' || meta.path === '/') {
+  const base = stripLang(meta.path);
+  if (base === '/faq' || base === '/') {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${abs(meta.path)}#faq`,
-      mainEntity: FAQS.map((f) => ({
+      mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
     });
   }
-  if (meta.path === '/products') {
+  if (base === '/products') {
     graph.push({
       '@type': 'ItemList',
-      name: 'AICNSL 솔루션 및 연구 분야',
-      itemListElement: BUSINESS_AREAS.map((b, i) => ({
+      name: en ? 'AICNSL solutions and research areas' : 'AICNSL 솔루션 및 연구 분야',
+      itemListElement: areas.map((b, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'Service',
           name: b.name,
-          alternateName: b.en,
+          alternateName: en ? undefined : b.en,
           description: b.summary,
-          url: `${SITE.url}/products#${b.id}`,
+          url: `${abs(meta.path)}#${b.id}`,
           provider: { '@id': `${SITE.url}/#organization` },
         },
       })),
@@ -178,17 +269,26 @@ export const buildHeadTags = (meta) => {
   if (!meta.noindex) {
     tags.push(
       `<link rel="canonical" href="${url}" />`,
-      `<link rel="alternate" hreflang="ko-KR" href="${url}" />`,
+      ...(() => {
+        const alt = alternatesOf(meta);
+        if (!alt) return [`<link rel="alternate" hreflang="${meta.lang === 'en' ? 'en' : 'ko'}" href="${url}" />`];
+        return [
+          `<link rel="alternate" hreflang="ko" href="${alt.ko}" />`,
+          `<link rel="alternate" hreflang="en" href="${alt.en}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${alt.ko}" />`,
+        ];
+      })(),
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="${esc(SITE.name)}" />`,
-      `<meta property="og:locale" content="${SITE.locale}" />`,
+      `<meta property="og:locale" content="${meta.lang === 'en' ? SITE.localeEn : SITE.locale}" />`,
+      `<meta property="og:locale:alternate" content="${meta.lang === 'en' ? SITE.locale : SITE.localeEn}" />`,
       `<meta property="og:title" content="${esc(meta.title)}" />`,
       `<meta property="og:description" content="${esc(meta.description)}" />`,
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:image" content="${SITE.url}/og-image.jpg" />`,
       `<meta property="og:image:width" content="1200" />`,
       `<meta property="og:image:height" content="630" />`,
-      `<meta property="og:image:alt" content="AICNSL ${esc(SITE.tagline)}" />`,
+      `<meta property="og:image:alt" content="AICNSL ${esc(meta.lang === 'en' ? SITE.taglineEn : SITE.tagline)}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
       `<meta name="twitter:title" content="${esc(meta.title)}" />`,
       `<meta name="twitter:description" content="${esc(meta.description)}" />`,

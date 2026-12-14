@@ -132,3 +132,16 @@ export const AREA_ALTS = {
   'edge-ai': '마이크와 카메라 신호를 기기 안의 AI 칩이 처리해 키오스크·로봇·카메라로 전달하는 일러스트',
   automation: '상담 기록과 문서가 자동화 과정을 거쳐 정리된 보고서와 파일로 만들어지는 일러스트',
 };
+
+export const AREA_ALTS_EN = {
+  counseling: 'Illustration of a counselor with a headset reviewing voice, facial expression and conversation flow with three-level signals',
+  'care-robot': 'Illustration of an older adult talking with a care robot during a check-in',
+  'physical-ai': 'Illustration of a robot arm that senses the space with a camera and safely moves an object',
+  engine: 'Illustration of text, voice and facial signals combining in one AI engine to produce analysis results',
+  'edge-ai': 'Illustration of an on-device AI chip processing microphone and camera signals for kiosks, robots and cameras',
+  automation: 'Illustration of session notes and documents turned into organized reports and files through automation',
+};
+
+export const HOME_ALTS_EN = {
+  'edge-ai': 'Illustration of an on-device AI chip that processes text, voice and facial signals directly',
+};

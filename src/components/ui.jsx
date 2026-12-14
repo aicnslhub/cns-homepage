@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLang } from '../i18n';
 
 export const Eyebrow = ({ children }) => (
   <p className="text-xs md:text-sm font-bold text-blue-600 uppercase tracking-[0.14em]">{children}</p>
@@ -61,24 +62,41 @@ export const Notice = ({ children, isDarkMode }) => (
   </p>
 );
 
-export const CtaBanner = ({ isDarkMode }) => (
-  <section
-    aria-labelledby="cta-title"
-    className="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white px-6 py-12 md:px-14 md:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6"
-  >
-    <div className="space-y-2">
-      <h2 id="cta-title" className="text-2xl md:text-3xl font-black tracking-tight">
-        함께 실증하고 만들어 갈 파트너를 찾습니다
-      </h2>
-      <p className="text-blue-100 text-base">기관 도입, 실증(PoC), 공동 연구, 기술 제휴를 편하게 문의해 주세요.</p>
-    </div>
-    <Link
-      to="/inquiry"
-      className={`inline-flex items-center justify-center min-h-12 px-7 rounded-xl font-bold shrink-0 ${
-        isDarkMode ? 'bg-gray-950 text-white hover:bg-black' : 'bg-white text-blue-700 hover:bg-blue-50'
-      }`}
+const CTA = {
+  ko: {
+    title: '함께 실증하고 만들어 갈 파트너를 찾습니다',
+    desc: '기관 도입, 실증(PoC), 공동 연구, 기술 제휴를 편하게 문의해 주세요.',
+    button: '도입 문의하기',
+  },
+  en: {
+    title: 'Looking for partners to pilot and build with us',
+    desc: 'Get in touch about adoption, pilots (PoC), joint research or technology partnerships.',
+    button: 'Contact us',
+  },
+};
+
+export const CtaBanner = ({ isDarkMode }) => {
+  const { lang, L } = useLang();
+  const c = CTA[lang];
+  return (
+    <section
+      aria-labelledby="cta-title"
+      className="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white px-6 py-12 md:px-14 md:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6"
     >
-      도입 문의하기
-    </Link>
-  </section>
-);
+      <div className="space-y-2">
+        <h2 id="cta-title" className="text-2xl md:text-3xl font-black tracking-tight">
+          {c.title}
+        </h2>
+        <p className="text-blue-100 text-base">{c.desc}</p>
+      </div>
+      <Link
+        to={L('/inquiry')}
+        className={`inline-flex items-center justify-center min-h-12 px-7 rounded-xl font-bold shrink-0 ${
+          isDarkMode ? 'bg-gray-950 text-white hover:bg-black' : 'bg-white text-blue-700 hover:bg-blue-50'
+        }`}
+      >
+        {c.button}
+      </Link>
+    </section>
+  );
+};

@@ -85,3 +85,95 @@ export const FAQS = [
     a: '홈페이지의 도입 문의 페이지에서 기관명, 담당자, 연락처와 문의 내용을 작성해 보내 주시면 됩니다. 이메일로 직접 문의하실 수도 있습니다.',
   },
 ];
+
+// ── English ──────────────────────────────────────────────
+// 같은 id·순서를 유지합니다. 과장(진단·효능) 표현과 내부 엔진 기술명은 쓰지 않습니다.
+export const BUSINESS_AREAS_EN = [
+  {
+    id: 'counseling',
+    name: 'AI Counseling Support',
+    en: 'Flagship Solution',
+    summary:
+      'A counseling-assist AI that looks at conversation flow, voice and facial expression together, and points out changes counselors might otherwise miss.',
+    points: [
+      'Compares each client with their own usual state (personal baseline), not with an average.',
+      'Flags changes in three levels (normal, caution, needs attention) for counselors and institutions to review.',
+      'Drafts session summaries to reduce paperwork.',
+    ],
+    note: 'It does not diagnose or treat any condition. Final decisions are always made by qualified professionals.',
+  },
+  {
+    id: 'care-robot',
+    name: 'Care Robotics',
+    en: 'Research & Development',
+    summary:
+      'We are researching care robots that support everyday conversation and check-ins for older adults living alone and others who need care, and connect them with family or care providers when needed.',
+    points: ['Everyday conversation and emotional engagement', 'Check-ins and daily routine logs', 'Alerts to family and care providers'],
+  },
+  {
+    id: 'physical-ai',
+    name: 'Physical AI',
+    en: 'Research & Development',
+    summary:
+      'We develop Physical AI that links perception, decision and action, so robots and sensors can understand real spaces and move safely.',
+    points: ['Multi-sensor spatial and situational awareness', 'Safe motion planning for working alongside people', 'Continuous improvement from field data'],
+  },
+  {
+    id: 'engine',
+    name: 'CNSL AI Engine',
+    en: 'Core Technology',
+    summary:
+      'Our in-house AI engine interprets text, voice and visual signals together. It is the shared foundation for counseling support, care robots and our other services.',
+    points: ['Integrated multimodal interpretation', 'Comparison against personal baselines', 'Tailored to each service'],
+  },
+  {
+    id: 'edge-ai',
+    name: 'Edge AI & FPGA',
+    en: 'Core Technology',
+    summary:
+      'We research on-device AI that processes sensitive data inside the device, and low-power, low-latency FPGA acceleration.',
+    points: ['On-device processing of raw voice and video', 'Low-power, low-latency inference acceleration', 'For embedded devices such as kiosks and robots'],
+  },
+  {
+    id: 'automation',
+    name: 'AI Automation',
+    en: 'Solution',
+    summary:
+      'We automate repetitive institutional work, such as organizing session notes and drafting reports, so people can focus on people.',
+    points: ['Draft summaries of counseling and interview notes', 'Report and document drafting support', 'Automation fitted to each workflow'],
+  },
+];
+
+export const FAQS_EN = [
+  {
+    q: 'What does AICNSL do?',
+    a: 'AICNSL is a deep-tech company that researches and develops AI counseling support, care robotics, Physical AI, Edge AI and FPGA, and AI automation. Our goal is technology that protects people’s well-being and daily lives.',
+  },
+  {
+    q: 'What does the AI counseling support solution do?',
+    a: 'It is a counseling-assist tool. It looks at conversation flow, voice and facial expression during a session, and tells the counselor how the client differs from their usual state. It also helps draft session summaries.',
+  },
+  {
+    q: 'Does the AI diagnose conditions such as depression?',
+    a: 'No. Our solutions do not diagnose or treat any condition. They help counselors and institutions notice changes earlier, and final decisions are always made by qualified professionals.',
+  },
+  {
+    q: 'How is sensitive data such as voice and video handled?',
+    a: 'Our design processes raw voice and video inside the device wherever possible and transmits mainly de-identified features needed for analysis. Specific handling is agreed with each institution according to its security requirements.',
+  },
+  {
+    q: 'Who can adopt it?',
+    a: 'We work with local governments, welfare and counseling centers, care providers and research institutes on adoption, pilots (PoC) and joint research. Please reach out through the Contact page.',
+  },
+  {
+    q: 'Are the care robots and Physical AI available now?',
+    a: 'Care robotics and Physical AI are in the research and development stage. We are happy to discuss joint research or pilot partnerships.',
+  },
+  {
+    q: 'How do I get in touch?',
+    a: 'Fill in the form on the Contact page with your organization, name, contact details and message, or email us directly.',
+  },
+];
+
+export const contentFor = (lang) =>
+  lang === 'en' ? { areas: BUSINESS_AREAS_EN, faqs: FAQS_EN } : { areas: BUSINESS_AREAS, faqs: FAQS };

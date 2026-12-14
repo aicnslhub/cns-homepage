@@ -1,10 +1,12 @@
+import { Link } from 'react-router-dom';
 import { SITE } from '../constants/site';
+import { useLang } from '../i18n';
 
 // 개인정보 보호법 제30조에 따른 개인정보처리방침 초안입니다.
 // [확인 필요] 표시는 운영 배포 전 실제 정보로 채우고, 법무 검토를 받아야 합니다.
 const TBD = ({ children }) => <mark className="bg-amber-200/70 text-amber-950 px-1 rounded">[확인 필요: {children}]</mark>;
 
-const Privacy = ({ isDarkMode }) => {
+const PrivacyKo = ({ isDarkMode }) => {
   const h2 = `text-xl font-bold pt-6 ${isDarkMode ? 'text-white' : 'text-gray-900'}`;
   const body = `space-y-3 text-[15px] leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`;
   const officer = SITE.privacyOfficer || <TBD>개인정보 보호책임자 성명·직책</TBD>;
@@ -101,6 +103,69 @@ const Privacy = ({ isDarkMode }) => {
       </section>
     </article>
   );
+};
+
+// 영문 요약본. 법적 효력은 한국어 원문에 있습니다.
+const PrivacyEn = ({ isDarkMode }) => {
+  const h2 = `text-xl font-bold pt-6 ${isDarkMode ? 'text-white' : 'text-gray-900'}`;
+  const body = `space-y-3 text-[15px] leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`;
+  return (
+    <article className="tab-page max-w-3xl mx-auto space-y-4" aria-labelledby="privacy-page-title">
+      <h1 id="privacy-page-title" className={`text-3xl md:text-4xl font-black tracking-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+        Privacy Policy (English summary)
+      </h1>
+      <p className={`${body} rounded-xl border px-4 py-3 ${isDarkMode ? 'border-gray-800 bg-gray-900/50' : 'border-gray-200 bg-gray-50'}`}>
+        This is an English summary for convenience. The{' '}
+        <Link to="/privacy" lang="ko" className="text-blue-600 underline">
+          Korean privacy policy (개인정보처리방침)
+        </Link>{' '}
+        is the official version and prevails in case of any difference.
+      </p>
+      <section className={body}>
+        <h2 className={h2}>1. Purpose</h2>
+        <p>{SITE.nameEn} ({SITE.legalName}) processes personal information only to receive, review and reply to adoption and partnership inquiries made through this website.</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>2. Information we process</h2>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Inquiries (required): organization, name, email, message</li>
+          <li>Inquiries (optional): phone number</li>
+          <li>Generated automatically: access time, IP address and browser information in server logs</li>
+        </ul>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>3. Retention</h2>
+        <p>Inquiry information is kept for one year after the inquiry is resolved and then deleted, unless a longer period is required by law.</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>4. Sharing and hosting</h2>
+        <p>We do not provide personal information to third parties except as permitted under Korea’s Personal Information Protection Act. The website runs on Amazon Web Services (Seoul region).</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>5. Your rights</h2>
+        <p>You may request access, correction, deletion or suspension of processing of your personal information, or withdraw consent, at any time by emailing us.</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>6. Cookies</h2>
+        <p>This website does not use cookies to identify visitors or serve targeted advertising.</p>
+      </section>
+      <section className={body}>
+        <h2 className={h2}>7. Contact</h2>
+        <p>
+          Email:{' '}
+          <a href={`mailto:${SITE.contactEmail}`} className="text-blue-600 underline">
+            {SITE.contactEmail}
+          </a>
+        </p>
+        <p>Effective date: {SITE.privacyEffectiveDate}</p>
+      </section>
+    </article>
+  );
+};
+
+const Privacy = (props) => {
+  const { lang } = useLang();
+  return lang === 'en' ? <PrivacyEn {...props} /> : <PrivacyKo {...props} />;
 };
 
 export default Privacy;
