@@ -41,7 +41,7 @@ const today = new Date().toISOString().slice(0, 10);
 const site = 'https://www.aicnsl.com';
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PUBLIC_ROUTES.map(
+${PUBLIC_ROUTES.filter((r) => !r.noindex).map(
   (r) => `  <url>
     <loc>${site}${r.path}</loc>
     <lastmod>${today}</lastmod>
@@ -62,7 +62,7 @@ const llms = `# ${SITE.name} (${SITE.legalName})
 AICNSL의 솔루션은 의료적 진단이나 치료를 하지 않는 보조 도구이며, 최종 판단은 전문 인력이 합니다. 일부 솔루션은 연구개발 및 실증 단계에 있습니다.
 
 ## 주요 페이지
-${PUBLIC_ROUTES.map((r) => `- [${r.crumb || '홈'}](${site}${r.path}): ${r.description}`).join('\n')}
+${PUBLIC_ROUTES.filter((r) => !r.noindex).map((r) => `- [${r.crumb || '홈'}](${site}${r.path}): ${r.description}`).join('\n')}
 
 ## 사업 분야
 ${BUSINESS_AREAS.map((b) => `- **${b.name} (${b.en})**: ${b.summary}`).join('\n')}

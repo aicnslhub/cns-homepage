@@ -37,13 +37,14 @@ export const PUBLIC_ROUTES = [
     crumb: '자주 묻는 질문',
   },
   {
+    // 협력사 소개 페이지: AICNSL의 SEO·GEO가 흐려지지 않도록 색인·sitemap·llms.txt에서 제외 (링크는 따라가도록 follow)
     path: '/onforge',
-    title: `ONFORGE 온포지 | 사업전략·기술사업화·디지털 플랫폼 | ${SITE.name}`,
+    title: `협력사 소개: ONFORGE | ${SITE.name} 에이아이씨앤에스엘`,
     description:
-      '온포지(ONFORGE)는 사업전략과 기술 실행을 연결하는 비즈니스 파트너입니다. AICNSL의 기술 연구개발과 함께 사업화·플랫폼 구축을 맡습니다.',
-    priority: '0.6',
-    changefreq: 'monthly',
-    crumb: 'ONFORGE',
+      '에이아이씨앤에스엘(AICNSL)과 함께하는 사업·플랫폼 협력사 ONFORGE를 소개합니다. AICNSL은 AI 기술 연구개발을 맡습니다.',
+    noindex: true,
+    robots: 'noindex, follow',
+    crumb: '협력사 ONFORGE',
   },
   {
     path: '/inquiry',
@@ -172,7 +173,7 @@ export const buildHeadTags = (meta) => {
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
-    `<meta name="robots" content="${meta.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}" />`,
+    `<meta name="robots" content="${meta.robots || (meta.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')}" />`,
   ];
   if (!meta.noindex) {
     tags.push(
