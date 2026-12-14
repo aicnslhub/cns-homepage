@@ -3,27 +3,37 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IMAGES } from '../constants/images';
 import { FEATURES, NAV_ITEMS } from '../constants/site';
 
-const Header = ({ isDarkMode, setIsDarkMode }) => {
+const Arrow = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 8h10M9 4l4 4-4 4" />
+  </svg>
+);
+
+const Header = ({ isDarkMode }) => {
   const { pathname } = useLocation();
   // 메뉴를 연 경로를 기억해, 다른 페이지로 이동하면 자동으로 닫힙니다.
   const [openedAt, setOpenedAt] = useState(null);
   const open = openedAt === pathname;
 
   const linkClass = ({ isActive }) =>
-    `px-3 py-2 rounded-lg text-[15px] tracking-tight transition-colors ${
+    `relative px-3.5 py-2 rounded-full text-[15px] font-semibold tracking-tight transition-colors ${
       isActive
-        ? isDarkMode ? 'text-white font-bold' : 'text-gray-900 font-bold'
-        : isDarkMode ? 'text-gray-400 hover:text-white font-medium' : 'text-gray-600 hover:text-gray-900 font-medium'
+        ? isDarkMode ? 'text-white bg-white/10' : 'text-blue-700 bg-blue-50'
+        : isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/5' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
     }`;
+
+  const ghostBtn = `h-10 w-10 inline-flex items-center justify-center rounded-full transition ${
+    isDarkMode ? 'text-gray-300 hover:text-white hover:bg-white/10' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+  }`;
 
   return (
     <header
       className={`w-full sticky top-0 z-50 backdrop-blur-md border-b ${
-        isDarkMode ? 'bg-[#0B0F19]/90 border-gray-800/60' : 'bg-white/90 border-gray-200/80'
+        isDarkMode ? 'bg-[#0B0F19]/85 border-white/10' : 'bg-white/85 border-gray-200/80'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center shrink-0 rounded focus-ring" aria-label="AICNSL 홈으로">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 md:h-[72px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <Link to="/" className="justify-self-start flex items-center rounded focus-ring" aria-label="AICNSL 홈으로">
           <img
             src={isDarkMode ? IMAGES.logoWhite : IMAGES.logoBlack}
             alt="AICNSL"
@@ -41,41 +51,27 @@ const Header = ({ isDarkMode, setIsDarkMode }) => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="justify-self-end flex items-center gap-1.5">
           {FEATURES.showAuthEntry && (
             <Link
               to="/login"
-              className={`hidden md:inline-flex px-3 py-2 rounded-lg text-sm font-semibold ${
+              className={`hidden md:inline-flex px-3 py-2 rounded-full text-sm font-semibold ${
                 isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-black'
               }`}
             >
               로그인
             </Link>
           )}
-          <button
-            type="button"
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            aria-label={isDarkMode ? '밝은 화면으로 전환' : '어두운 화면으로 전환'}
-            aria-pressed={isDarkMode}
-            className={`h-10 w-10 inline-flex items-center justify-center rounded-xl border transition ${
-              isDarkMode
-                ? 'bg-gray-900 border-gray-700 text-yellow-300 hover:bg-gray-800'
-                : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-100'
-            }`}
-          >
-            <span aria-hidden="true">{isDarkMode ? '🌙' : '☀️'}</span>
-          </button>
           <Link
             to="/inquiry"
-            className="hidden sm:inline-flex h-10 items-center px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-sm"
+            className="hidden sm:inline-flex h-10 items-center gap-1.5 pl-5 pr-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-sm shadow-blue-600/20 transition"
           >
             Contact
+            <Arrow />
           </Link>
           <button
             type="button"
-            className={`md:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl border ${
-              isDarkMode ? 'border-gray-700 text-gray-200' : 'border-gray-300 text-gray-800'
-            }`}
+            className={`md:hidden ${ghostBtn}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
@@ -92,17 +88,19 @@ const Header = ({ isDarkMode, setIsDarkMode }) => {
         <nav
           id="mobile-menu"
           aria-label="모바일 메뉴"
-          className={`md:hidden border-t px-4 pb-4 pt-2 ${isDarkMode ? 'border-gray-800 bg-[#0B0F19]' : 'border-gray-200 bg-white'}`}
+          className={`md:hidden border-t px-4 pt-3 pb-5 ${isDarkMode ? 'border-white/10 bg-[#0B0F19]' : 'border-gray-200 bg-white'}`}
         >
-          <ul className="flex flex-col">
-            {[...NAV_ITEMS, { to: '/inquiry', label: 'Contact' }].map((item) => (
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `block px-2 py-3 text-base border-b ${isDarkMode ? 'border-gray-800' : 'border-gray-100'} ${
-                      isActive ? 'font-bold text-blue-600' : isDarkMode ? 'text-gray-200' : 'text-gray-800'
+                    `flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold ${
+                      isActive
+                        ? isDarkMode ? 'bg-white/10 text-white' : 'bg-blue-50 text-blue-700'
+                        : isDarkMode ? 'text-gray-200 hover:bg-white/5' : 'text-gray-800 hover:bg-gray-50'
                     }`
                   }
                 >
@@ -111,6 +109,13 @@ const Header = ({ isDarkMode, setIsDarkMode }) => {
               </li>
             ))}
           </ul>
+          <Link
+            to="/inquiry"
+            className="mt-4 flex h-12 items-center justify-center gap-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-base font-bold"
+          >
+            Contact
+            <Arrow />
+          </Link>
         </nav>
       )}
     </header>

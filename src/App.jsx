@@ -54,20 +54,24 @@ const PublicLayout = ({ isDarkMode, setIsDarkMode }) => (
 const App = () => {
   const [isDarkMode, setIsDarkModeState] = useState(false);
 
-  // 프리렌더 HTML과의 불일치를 피하려고, 저장된 테마는 화면이 뜬 뒤에 적용합니다.
+  // 테마는 사용자 기기 설정(prefers-color-scheme)을 따릅니다. 프리렌더 HTML과의 불일치를 피하려고 화면이 뜬 뒤 적용합니다.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 하이드레이션 이후 1회만 저장된 테마 반영
-    if (localStorage.getItem(THEME_KEY) === 'dark') setIsDarkModeState(true);
+    try {
+      localStorage.removeItem(THEME_KEY); // 예전 수동 테마 저장값 정리
+    } catch {
+      /* 저장소 접근 불가 환경은 무시 */
+    }
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!mq) return undefined;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 하이드레이션 이후 기기 설정 반영
+    setIsDarkModeState(mq.matches);
+    const onChange = (e) => setIsDarkModeState(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
-  const setIsDarkMode = (v) => {
-    setIsDarkModeState(v);
-    try {
-      localStorage.setItem(THEME_KEY, v ? 'dark' : 'light');
-    } catch {
-      /* 저장 불가 환경은 무시 */
-    }
-  };
+  // 관리자·앱 화면의 테마 버튼용(저장하지 않음, 새로고침하면 기기 설정으로 돌아감)
+  const setIsDarkMode = (v) => setIsDarkModeState(v);
 
   const t = { isDarkMode, setIsDarkMode };
 
