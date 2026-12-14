@@ -12,6 +12,7 @@ import About from './pages/About';
 import Products from './pages/Products';
 import Inquiry from './pages/Inquiry';
 import Faq from './pages/Faq';
+import Onforge from './pages/Onforge';
 import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
 
@@ -82,6 +83,7 @@ const App = () => {
             <Route path="/about" element={<About {...t} />} />
             <Route path="/products" element={<Products {...t} />} />
             <Route path="/faq" element={<Faq {...t} />} />
+            <Route path="/onforge" element={<Onforge {...t} />} />
             <Route path="/inquiry" element={<Inquiry {...t} />} />
             <Route path="/privacy" element={<Privacy {...t} />} />
             <Route path="*" element={<NotFound {...t} />} />

@@ -37,6 +37,15 @@ export const PUBLIC_ROUTES = [
     crumb: '자주 묻는 질문',
   },
   {
+    path: '/onforge',
+    title: `ONFORGE 온포지 | 사업전략·기술사업화·디지털 플랫폼 | ${SITE.name}`,
+    description:
+      '온포지(ONFORGE)는 사업전략과 기술 실행을 연결하는 비즈니스 파트너입니다. AICNSL의 기술 연구개발과 함께 사업화·플랫폼 구축을 맡습니다.',
+    priority: '0.6',
+    changefreq: 'monthly',
+    crumb: 'ONFORGE',
+  },
+  {
     path: '/inquiry',
     title: `도입 문의 | ${SITE.name} 에이아이씨앤에스엘`,
     description: '기관 도입, 실증(PoC), 공동 연구, 기술 제휴를 문의해 주세요. 담당자가 확인 후 회신드립니다.',
