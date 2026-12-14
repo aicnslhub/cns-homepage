@@ -4,7 +4,7 @@ import { IMAGES } from '../constants/images';
 import { FEATURES, NAV_ITEMS } from '../constants/site';
 
 const Arrow = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
     <path d="M3 8h10M9 4l4 4-4 4" />
   </svg>
 );
@@ -21,6 +21,13 @@ const Header = ({ isDarkMode }) => {
         ? isDarkMode ? 'text-white bg-white/10' : 'text-blue-700 bg-blue-50'
         : isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/5' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
     }`;
+
+  // Contact: 테마에 맞춘 단색 버튼 (라이트=검정, 다크=흰색), 이중 테두리 없이 얇은 포커스 표시만
+  const contactBtn = `group items-center justify-center gap-1.5 rounded-lg font-semibold tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+    isDarkMode
+      ? 'bg-white text-gray-900 hover:bg-gray-200 focus-visible:ring-white/60 focus-visible:ring-offset-[#0B0F19]'
+      : 'bg-gray-900 text-white hover:bg-gray-700 focus-visible:ring-gray-900/40 focus-visible:ring-offset-white'
+  }`;
 
   const ghostBtn = `h-10 w-10 inline-flex items-center justify-center rounded-full transition ${
     isDarkMode ? 'text-gray-300 hover:text-white hover:bg-white/10' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
@@ -64,7 +71,7 @@ const Header = ({ isDarkMode }) => {
           )}
           <Link
             to="/inquiry"
-            className="hidden sm:inline-flex h-10 items-center gap-1.5 pl-5 pr-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-sm shadow-blue-600/20 transition"
+            className={`hidden sm:inline-flex h-9 px-4 text-[13.5px] ${contactBtn}`}
           >
             Contact
             <Arrow />
@@ -111,7 +118,7 @@ const Header = ({ isDarkMode }) => {
           </ul>
           <Link
             to="/inquiry"
-            className="mt-4 flex h-12 items-center justify-center gap-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-base font-bold"
+            className={`mt-4 flex h-12 text-[15px] rounded-xl ${contactBtn}`}
           >
             Contact
             <Arrow />
