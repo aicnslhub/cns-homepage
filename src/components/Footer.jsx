@@ -36,7 +36,6 @@ const Footer = ({ isDarkMode }) => {
               {n.label}
             </Link>
           ))}
-          <Link to="/inquiry" className="hover:underline">Contact</Link>
           <Link to="/privacy" className={`font-bold hover:underline ${isDarkMode ? 'text-gray-200' : 'text-gray-900'}`}>
             개인정보처리방침
           </Link>

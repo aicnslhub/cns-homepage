@@ -22,7 +22,7 @@ const Header = ({ isDarkMode }) => {
         : isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/5' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
     }`;
 
-  // Contact: 테마에 맞춘 단색 버튼 (라이트=검정, 다크=흰색), 이중 테두리 없이 얇은 포커스 표시만
+  // 오른쪽 끝 버튼(로그인 자리): 테마에 맞춘 단색 버튼 (라이트=검정, 다크=흰색), 이중 테두리 없이 얇은 포커스 표시만
   const contactBtn = `group items-center justify-center gap-1.5 rounded-lg font-semibold tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
     isDarkMode
       ? 'bg-white text-gray-900 hover:bg-gray-200 focus-visible:ring-white/60 focus-visible:ring-offset-[#0B0F19]'
@@ -59,23 +59,13 @@ const Header = ({ isDarkMode }) => {
         </nav>
 
         <div className="justify-self-end flex items-center gap-1.5">
+          {/* 오른쪽 끝: 추후 로그인 버튼 자리 (FEATURES.showAuthEntry=true일 때만 표시) */}
           {FEATURES.showAuthEntry && (
-            <Link
-              to="/login"
-              className={`hidden md:inline-flex px-3 py-2 rounded-full text-sm font-semibold ${
-                isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-black'
-              }`}
-            >
-              로그인
+            <Link to="/login" className={`hidden md:inline-flex h-9 px-4 text-[13.5px] ${contactBtn}`}>
+              Login
+              <Arrow />
             </Link>
           )}
-          <Link
-            to="/inquiry"
-            className={`hidden sm:inline-flex h-9 px-4 text-[13.5px] ${contactBtn}`}
-          >
-            Contact
-            <Arrow />
-          </Link>
           <button
             type="button"
             className={`md:hidden ${ghostBtn}`}
@@ -116,13 +106,12 @@ const Header = ({ isDarkMode }) => {
               </li>
             ))}
           </ul>
-          <Link
-            to="/inquiry"
-            className={`mt-4 flex h-12 text-[15px] rounded-xl ${contactBtn}`}
-          >
-            Contact
-            <Arrow />
-          </Link>
+          {FEATURES.showAuthEntry && (
+            <Link to="/login" className={`mt-4 flex h-12 text-[15px] rounded-xl ${contactBtn}`}>
+              Login
+              <Arrow />
+            </Link>
+          )}
         </nav>
       )}
     </header>

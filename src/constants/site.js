@@ -31,4 +31,5 @@ export const NAV_ITEMS = [
   { to: '/products', label: 'Solutions' },
   { to: '/faq', label: 'FAQ' },
   { to: '/onforge', label: 'ONFORGE' },
+  { to: '/inquiry', label: 'Contact' },
 ];
