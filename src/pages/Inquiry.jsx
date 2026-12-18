@@ -24,6 +24,10 @@ const COPY = {
     submit: '메일로 문의 보내기',
     sent: '메일 앱이 열렸습니다. 내용을 확인하신 뒤 보내기를 눌러 주세요. 메일 앱이 열리지 않으면 아래 주소로 직접 보내 주세요.',
     hint: '버튼을 누르면 작성한 내용이 담긴 메일 앱이 열립니다.',
+    sendNow: '문의 보내기', sending: '보내는 중…',
+    ok: '문의가 접수되었습니다. 담당자가 확인 후 입력하신 이메일로 회신드립니다.',
+    fail: '전송에 실패했습니다. 잠시 후 다시 시도하시거나 아래 주소로 메일을 보내 주세요.',
+    hintNow: '문의 내용은 담당자 메일로 바로 전달됩니다. 메일로 직접 보내셔도 됩니다.',
     subject: (f) => `[홈페이지 문의] ${f.type} - ${f.org}`,
     body: (f) => [`기관명: ${f.org}`, `담당자: ${f.name}`, `연락처: ${f.phone}`, `이메일: ${f.email}`, `문의 유형: ${f.type}`],
   },
@@ -46,6 +50,10 @@ const COPY = {
     submit: 'Send by email',
     sent: 'Your email app has opened. Please check the message and press send. If it did not open, email us directly at the address below.',
     hint: 'Pressing the button opens your email app with your message filled in.',
+    sendNow: 'Send inquiry', sending: 'Sending…',
+    ok: 'Thank you. Your inquiry has been received and we will reply to the email you provided.',
+    fail: 'Sending failed. Please try again later or email us at the address below.',
+    hintNow: 'Your message goes straight to our team. You can also email us directly.',
     subject: (f) => `[Website inquiry] ${f.type} - ${f.org}`,
     body: (f) => [`Organization: ${f.org}`, `Name: ${f.name}`, `Phone: ${f.phone}`, `Email: ${f.email}`, `Type: ${f.type}`],
   },
@@ -68,18 +76,26 @@ const COPY = {
     submit: 'メールで問い合わせる',
     sent: 'メールアプリが開きました。内容をご確認のうえ、送信してください。メールアプリが開かない場合は、下記アドレスへ直接お送りください。',
     hint: 'ボタンを押すと、入力内容が入ったメールアプリが開きます。',
+    sendNow: '送信する', sending: '送信中…',
+    ok: 'お問い合わせを受け付けました。担当者が確認のうえ、ご入力のメールアドレスへご連絡いたします。',
+    fail: '送信に失敗しました。時間をおいて再度お試しいただくか、下記アドレスへメールでお送りください。',
+    hintNow: 'お問い合わせ内容は担当者へ直接届きます。メールで直接お送りいただくこともできます。',
     subject: (f) => `[Webサイトお問い合わせ] ${f.type} - ${f.org}`,
     body: (f) => [`機関・会社名: ${f.org}`, `ご担当者: ${f.name}`, `電話番号: ${f.phone}`, `メール: ${f.email}`, `種別: ${f.type}`],
   },
 };
 
-// 현재는 서버 전송 기능이 없으므로, 작성한 내용을 담아 사용자의 메일 앱을 엽니다.
-// 추후 문의 접수 API가 준비되면 handleSubmit 안의 전송 부분만 교체하면 됩니다.
+// SITE.inquiryFormKey 가 있으면 Web3Forms 로 전송해 aicnsl@outlook.kr 로 바로 전달하고,
+// 없으면 작성한 내용을 담아 사용자의 메일 앱(mailto)을 엽니다.
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const InquiryForm = ({ isDarkMode }) => {
   const { lang, L } = useLang();
   const c = COPY[lang];
   const [form, setForm] = useState({ org: '', name: '', phone: '', email: '', type: c.types[0], message: '', agree: false });
   const [sent, setSent] = useState(false);
+  // idle | sending | ok | error
+  const [status, setStatus] = useState('idle');
+  const direct = Boolean(SITE.inquiryFormKey);
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -92,11 +108,41 @@ const InquiryForm = ({ isDarkMode }) => {
     return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    window.location.href = mailtoHref();
-    setSent(true);
+    if (!direct) {
+      window.location.href = mailtoHref();
+      setSent(true);
+      return;
+    }
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      const res = await fetch(WEB3FORMS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: SITE.inquiryFormKey,
+          subject: c.subject(form),
+          from_name: `${form.org} ${form.name}`.trim(),
+          replyto: form.email,
+          email: form.email,
+          message: [...c.body(form), '', form.message].join('\n'),
+          botcheck: '',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+      setStatus('ok');
+      setForm((f) => ({ ...f, message: '' }));
+    } catch {
+      setStatus('error');
+    }
   };
+
+  const statusText = direct
+    ? { idle: c.hintNow, sending: c.sending, ok: c.ok, error: c.fail }[status]
+    : sent ? c.sent : c.hint;
 
   const field = `w-full border rounded-xl px-4 py-3 text-base outline-none transition focus:ring-2 focus:ring-blue-500/40 ${
     isDarkMode ? 'bg-gray-950 border-gray-700 text-gray-100 focus:border-blue-500' : 'bg-white border-gray-300 text-gray-900 focus:border-blue-500'
@@ -175,12 +221,16 @@ const InquiryForm = ({ isDarkMode }) => {
           </label>
         </div>
 
-        <button type="submit" className="w-full min-h-12 py-4 bg-blue-600 hover:bg-blue-500 rounded-xl text-base font-bold text-white shadow-md">
-          {c.submit}
+        <button
+          type="submit"
+          disabled={status === 'sending'}
+          className="w-full min-h-12 py-4 bg-blue-600 hover:bg-blue-500 disabled:opacity-60 disabled:cursor-wait rounded-xl text-base font-bold text-white shadow-md"
+        >
+          {direct ? (status === 'sending' ? c.sending : c.sendNow) : c.submit}
         </button>
 
         <p className={`text-sm text-center leading-relaxed ${muted}`} role="status" aria-live="polite">
-          {sent ? c.sent : c.hint}
+          <span className={status === 'error' ? 'text-red-500 font-bold' : status === 'ok' ? 'text-green-600 font-bold' : ''}>{statusText}</span>
           <br />
           <a href={`mailto:${SITE.contactEmail}`} className="font-bold text-blue-600 hover:underline">
             {SITE.contactEmail}

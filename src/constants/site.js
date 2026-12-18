@@ -20,6 +20,9 @@ export const SITE = {
   localeJa: 'ja_JP',
   // 대표 문의 메일 (2026-12-12 확인)
   contactEmail: 'aicnsl@outlook.kr',
+  // 문의폼 전송용 Web3Forms 액세스 키 (aicnsl@outlook.kr 로 발급). 공개되어도 되는 값입니다.
+  // 비어 있으면 문의폼은 기존처럼 메일 앱(mailto)을 엽니다.
+  inquiryFormKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
   // [확인 필요] 값이 비어 있으면 화면에 표시하지 않습니다.
   ceo: '',
   bizNumber: '',
