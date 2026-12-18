@@ -70,7 +70,7 @@ const set = (list, ratio) => ({
 export const IMAGES = {
   logoBlack: logoDark,
   logoWhite: logoLight,
-  hero: set([[hero640, 640], [hero1024, 1024], [hero1600, 1600], [hero2400, 2400]], 3008 / 1408),
+  hero: set([[hero640, 640], [hero1024, 1024], [hero1600, 1600], [hero2400, 2400]], 2872 / 1344),
   architecture: set([[arch640, 640], [arch1024, 1024], [arch1600, 1600]], 2816 / 1536),
   careNetwork: set([[care640, 640], [care1024, 1024], [care1600, 1600]], 2528 / 1696),
   // 홈 화면
