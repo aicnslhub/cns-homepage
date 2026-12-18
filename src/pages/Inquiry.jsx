@@ -85,17 +85,16 @@ const COPY = {
   },
 };
 
-// SITE.inquiryFormKey 가 있으면 Web3Forms 로 전송해 aicnsl@outlook.kr 로 바로 전달하고,
+// SITE.inquiryEndpoint(Amplify 함수 + SES)가 있으면 aicnsl@outlook.kr 로 바로 발송하고,
 // 없으면 작성한 내용을 담아 사용자의 메일 앱(mailto)을 엽니다.
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const InquiryForm = ({ isDarkMode }) => {
   const { lang, L } = useLang();
   const c = COPY[lang];
-  const [form, setForm] = useState({ org: '', name: '', phone: '', email: '', type: c.types[0], message: '', agree: false });
+  const [form, setForm] = useState({ org: '', name: '', phone: '', email: '', type: c.types[0], message: '', agree: false, botcheck: '' });
   const [sent, setSent] = useState(false);
   // idle | sending | ok | error
   const [status, setStatus] = useState('idle');
-  const direct = Boolean(SITE.inquiryFormKey);
+  const direct = Boolean(SITE.inquiryEndpoint);
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -118,17 +117,19 @@ const InquiryForm = ({ isDarkMode }) => {
     if (status === 'sending') return;
     setStatus('sending');
     try {
-      const res = await fetch(WEB3FORMS_URL, {
+      const res = await fetch(SITE.inquiryEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          access_key: SITE.inquiryFormKey,
-          subject: c.subject(form),
-          from_name: `${form.org} ${form.name}`.trim(),
-          replyto: form.email,
+          org: form.org,
+          name: form.name,
+          phone: form.phone,
           email: form.email,
-          message: [...c.body(form), '', form.message].join('\n'),
-          botcheck: '',
+          type: form.type,
+          message: form.message,
+          subject: c.subject(form),
+          lang,
+          botcheck: form.botcheck,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -220,6 +221,9 @@ const InquiryForm = ({ isDarkMode }) => {
             </span>
           </label>
         </div>
+
+        {/* 스팸 봇 차단용 숨은 필드 */}
+        <input type="text" name="botcheck" value={form.botcheck} onChange={onChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
         <button
           type="submit"

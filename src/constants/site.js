@@ -1,3 +1,6 @@
+// Amplify 백엔드 배포 때 생성되는 amplify_outputs.json (없으면 빈 값).
+const AMPLIFY_OUTPUTS = Object.values(import.meta.glob('../../amplify_outputs.json', { eager: true, import: 'default' }))[0];
+
 // 사이트 공통 정보. [확인 필요] 항목은 운영 배포 전에 실제 값으로 채워야 합니다.
 export const SITE = {
   url: 'https://www.aicnsl.com',
@@ -20,9 +23,8 @@ export const SITE = {
   localeJa: 'ja_JP',
   // 대표 문의 메일 (2026-12-12 확인)
   contactEmail: 'aicnsl@outlook.kr',
-  // 문의폼 전송용 Web3Forms 액세스 키 (aicnsl@outlook.kr 로 발급). 공개되어도 되는 값입니다.
-  // 비어 있으면 문의폼은 기존처럼 메일 앱(mailto)을 엽니다.
-  inquiryFormKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
+  // 문의폼 발송 주소 (Amplify 함수 + SES). 비어 있으면 문의폼은 기존처럼 메일 앱(mailto)을 엽니다.
+  inquiryEndpoint: import.meta.env.VITE_INQUIRY_ENDPOINT || AMPLIFY_OUTPUTS?.custom?.inquiryUrl || '',
   // [확인 필요] 값이 비어 있으면 화면에 표시하지 않습니다.
   ceo: '',
   bizNumber: '',
